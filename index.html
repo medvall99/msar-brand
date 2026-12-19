@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+ content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071B35">
+<title>MSAR Brand Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com"
+ crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Inter:wght@500;700;800;900&display=swap"
+ rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --navy:#071B35;
+ --green:#00875D;
+ --gold:#F4C64E;
+}
+body{
+ margin:0;
+ background:#eff4f6;
+ color:var(--navy);
+ font-family:Alexandria,Arial,sans-serif;
+}
+header{
+ background:linear-gradient(120deg,#071B35,#064B43);
+ padding:35px 20px;
+ color:white;
+}
+header small{
+ color:#F4C64E;
+ font-family:Inter,Arial,sans-serif;
+ letter-spacing:3px;
+}
+header h1{
+ margin:12px 0;
+ font-size:27px;
+}
+header p{
+ margin:0;
+ font-size:12px;
+ line-height:2;
+ color:#d1e9e2;
+}
+main{
+ max-width:1050px;
+ margin:auto;
+ padding:18px;
+}
+.panel{
+ background:white;
+ border-radius:21px;
+ padding:20px;
+ margin-bottom:18px;
+ box-shadow:0 6px 30px #071B3509;
+}
+h2{
+ font-size:17px;
+ margin:0 0 20px;
+}
+label{
+ display:block;
+ font-size:13px;
+ font-weight:600;
+ margin:15px 0 8px;
+}
+input,select,button{
+ width:100%;
+ font:inherit;
+ font-size:16px;
+ padding:14px;
+ border:1px solid #d8e2e7;
+ border-radius:12px;
+ background:#f8fafb;
+ color:#071B35;
+}
+button{
+ cursor:pointer;
+ font-weight:700;
+ background:#00875D;
+ color:white;
+ border:none;
+ margin-top:10px;
+}
+button.secondary{background:#10294b}
+button.light{background:#e7f2ef;color:#07523e}
+button:disabled{opacity:.5}
+.preview{
+ padding:10px;
+ border-radius:15px;
+ overflow:hidden;
+ background-color:#fff;
+ background-image:
+ linear-gradient(45deg,#e7eaed 25%,transparent 25%),
+ linear-gradient(-45deg,#e7eaed 25%,transparent 25%),
+ linear-gradient(45deg,transparent 75%,#e7eaed 75%),
+ linear-gradient(-45deg,transparent 75%,#e7eaed 75%);
+ background-size:20px 20px;
+ background-position:0 0,0 10px,10px -10px,-10px 0;
+}
+canvas{
+ display:block;
+ width:100%;
+ height:auto;
+ max-height:75vh;
+ object-fit:contain;
+}
+.note{
+ font-size:12px;
+ line-height:2;
+ color:#627487;
+}
+#size{
+ text-align:center;
+ font:600 13px Inter,Arial;
+ margin:12px;
+}
+#status{
+ font-size:13px;
+ color:#07523e;
+ line-height:2;
+}
+#brand{
+ width:80px;
+ display:block;
+ margin-bottom:15px;
+}
+footer{
+ padding:30px;
+ text-align:center;
+ font:600 12px Inter,Arial;
+ color:#627487;
+}
+@media(min-width:850px){
+ main{
+ display:grid;
+ grid-template-columns:350px 1fr;
+ gap:20px;
+ align-items:start;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div id="brand"></div>
+<small>MSAR • BRAND STUDIO</small>
+<h1>استوديو الهوية البصرية</h1>
+<p>رابطة الطلاب الموريتانيين في روسيا</p>
+<p dir="ltr">Your Trusted Student Network in Russia</p>
+</header>
+
+<main>
+
+<section class="panel">
+
+<h2>تخصيص التصميم</h2>
+
+<label for="type">اختر الملف أو القالب</label>
+<select id="type"></select>
+
+<div id="editor">
+
+<label for="title">العنوان الرئيسي</label>
+<input id="title" maxlength="90"
+ value="عنوان المنشور">
+
+<label for="subtitle">النص الفرعي</label>
+<input id="subtitle" maxlength="110"
+ value="اكتب تفاصيل المنشور هنا">
+
+<label for="tag">التصنيف</label>
+<input id="tag" maxlength="35"
+ value="إعلان رسمي">
+
+<label for="photo">إضافة صورة من الهاتف</label>
+<input type="file" id="photo"
+ accept="image/png,image/jpeg,image/webp">
+
+<button class="light" id="remove">
+إزالة الصورة
+</button>
+
+</div>
+
+<label for="theme">النمط اللوني للقالب</label>
+<select id="theme">
+<option value="navy">الأزرق الليلي</option>
+<option value="green">الأخضر المؤسسي</option>
+<option value="blue">الأزرق الملكي</option>
+</select>
+
+<p class="note">
+تتم معالجة الصور داخل متصفح جهازك ولا يرفع
+هذا الملف صورك إلى قاعدة بيانات.
+</p>
+
+</section>
+
+<section class="panel">
+
+<h2>معاينة التصميم</h2>
+
+<div class="preview">
+<canvas id="canvas"></canvas>
+</div>
+
+<div id="size" dir="ltr"></div>
+
+<button id="download">
+تنزيل التصميم PNG
+</button>
+
+<button class="secondary" id="share">
+مشاركة أو حفظ في الصور
+</button>
+
+<button class="light" id="svg">
+تنزيل الشعار SVG
+</button>
+
+<p id="status"></p>
+
+<p class="note">
+المربعات الرمادية في المعاينة تدل على الشفافية
+ولا تظهر في الملف المحفوظ.
+</p>
+
+</section>
+
+</main>
+
+<footer>
+MSAR — VISUAL IDENTITY STUDIO
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const canvas=$("canvas");
+const ctx=canvas.getContext("2d");
+
+const formats=[
+["الشعار الأساسي","Logo-Primary",1600,1600,"logo"],
+["الشعار الأبيض","Logo-White",1600,1600,"white"],
+["الشعار الداكن","Logo-Dark",1600,1600,"dark"],
+["رمز الشعار","Logo-Icon",1200,1200,"icon"],
+["الشعار الأفقي","Logo-Horizontal",2400,800,"horizontal"],
+["العلامة المائية","Watermark",1200,1200,"watermark"],
+["أيقونة الموقع","Favicon",512,512,"icon"],
+["صورة الحساب الرسمية","Profile",1080,1080,"profile"],
+
+["Facebook — غلاف الصفحة","Facebook-Cover",1640,624,"cover"],
+["Facebook — صورة الحساب","Facebook-Profile",1080,1080,"profile"],
+["Facebook — خبر","Facebook-News",1080,1350,"post","خبر"],
+["Facebook — إعلان","Facebook-Notice",1080,1350,"post","إعلان رسمي"],
+["Facebook — فعالية","Facebook-Event",1080,1350,"post","فعاليات"],
+["Facebook — مناسبة","Facebook-Occasion",1080,1080,"post","مناسبة"],
+["Facebook — تهنئة","Facebook-Greeting",1080,1080,"post","تهنئة"],
+
+["Instagram — صورة الحساب","Instagram-Profile",1080,1080,"profile"],
+["Instagram — منشور","Instagram-Post",1080,1350,"post","MSAR"],
+["Instagram — قصة","Instagram-Story",1080,1920,"vertical","قصة"],
+["Instagram — غلاف ريلز","Instagram-Reels",1080,1920,"vertical","REELS"],
+["Instagram — معلومة","Instagram-Tips",1080,1350,"post","معلومة طلابية"],
+["Instagram — عاجل","Instagram-Breaking",1080,1350,"post","عاجل"],
+["Instagram — Highlights","Instagram-Highlights",1080,1080,"profile"],
+
+["YouTube — غلاف القناة","YouTube-Banner",2560,1440,"youtube"],
+["YouTube — صورة الحساب","YouTube-Profile",1080,1080,"profile"],
+["YouTube — فيديو","YouTube-Thumbnail",1280,720,"wide","فيديو"],
+["YouTube — بودكاست","YouTube-Podcast",1280,720,"wide","بودكاست"],
+["YouTube — مقابلة","YouTube-Interview",1280,720,"wide","مقابلة"],
+["YouTube — فلوغ","YouTube-Vlog",1280,720,"wide","VLOG"],
+["YouTube — تغطية","YouTube-Coverage",1280,720,"wide","تغطية"],
+["YouTube — علامة مائية","YouTube-Watermark",500,500,"watermark"],
+
+["TikTok — صورة الحساب","TikTok-Profile",1080,1080,"profile"],
+["TikTok — غلاف فيديو","TikTok-Cover",1080,1920,"vertical","MSAR"],
+["TikTok — تعليم","TikTok-Education",1080,1920,"vertical","تعليم"],
+["TikTok — مقابلة","TikTok-Interview",1080,1920,"vertical","مقابلة"],
+["TikTok — تحديات","TikTok-Challenge",1080,1920,"vertical","تحديات"],
+
+["الموقع — الرئيسية","Website-Home",1920,1080,"cover"],
+["الموقع — الأخبار","Website-News",1920,720,"wide","الأخبار"],
+["الموقع — الخدمات","Website-Services",1920,720,"wide","خدمات الطلاب"],
+["الموقع — الفعاليات","Website-Events",1920,720,"wide","الفعاليات"],
+["الموقع — المعرفة","Website-Knowledge",1920,720,"wide","مركز المعرفة"],
+["الموقع — الإعلام","Website-Media",1920,720,"wide","الإعلام"],
+["الموقع — مشاركة الروابط","Open-Graph",1200,630,"cover"]
+];
+
+let photo=null;
+let version=0;
+
+formats.forEach((item,i)=>{
+ const option=document.createElement("option");
+ option.value=i;
+ option.textContent=item[0];
+ $("type").appendChild(option);
+});
+
+function mark(mode="normal"){
+ const mono=mode==="white"||mode==="dark";
+ const green=mode==="white"?"#ffffff":
+ mode==="dark"?"#071B35":"#00875D";
+ const blue=mono?green:"#245BC1";
+ const gold=mono?green:"#F4C64E";
+ const red=mono?green:"#D93848";
+
+ return `
+ <g fill="none" stroke-linecap="round"
+ stroke-linejoin="round">
+ <path d="M101 318
+ C70 213 126 99 231 67
+ C331 36 442 91 475 192"
+ stroke="${green}" stroke-width="29"/>
+
+ <path d="M494 244
+ C502 293 480 350 444 389"
+ stroke="${blue}" stroke-width="29"/>
+
+ <path d="M105 366
+ Q117 385 136 399"
+ stroke="${red}" stroke-width="20"/>
+
+ <path d="M159 142
+ C130 233 183 313 290 313
+ C389 313 443 232 411 142
+ C399 216 354 255 286 255
+ C218 255 171 216 159 142Z"
+ fill="${gold}"/>
+
+ <path d="M286 103
+ L301 143 L344 145
+ L310 172 L321 214
+ L286 190 L251 214
+ L262 172 L228 145
+ L271 143Z"
+ fill="${gold}"/>
+
+ <path d="M111 299
+ Q203 289 285 346
+ L285 456
+ Q213 396 111 401Z"
+ fill="${green}"/>
+
+ <path d="M299 346
+ Q376 289 468 299
+ L468 401
+ Q377 396 299 456Z"
+ fill="${blue}"/>
+
+ <path d="M125 425
+ Q215 421 283 477"
+ stroke="${green}" stroke-width="13"/>
+
+ <path d="M457 425
+ Q373 421 301 477"
+ stroke="${blue}" stroke-width="13"/>
+ </g>`;
+}
+
+function iconSVG(mode="normal"){
+ return `<svg xmlns="http://www.w3.org/2000/svg"
+ width="560" height="540" viewBox="0 0 560 540">
+ ${mark(mode)}
+ </svg>`;
+}
+
+function fullSVG(mode="normal"){
+ const color=mode==="white"?"#FFFFFF":"#071B35";
+ return `<svg xmlns="http://www.w3.org/2000/svg"
+ viewBox="0 0 700 700" width="1600" height="1600">
+ <g transform="translate(70 0)">${mark(mode)}</g>
+ <text x="350" y="613"
+ font-family="Arial,sans-serif"
+ font-weight="900" font-size="132"
+ letter-spacing="12"
+ text-anchor="middle" fill="${color}">MSAR</text>
+ </svg>`;
+}
+
+$("brand").innerHTML=iconSVG("white");
+$("brand").firstElementChild.style.width="80px";
+$("brand").firstElementChild.style.height="76px";
+
+function loadSVG(svg){
+ return new Promise((resolve,reject)=>{
+ const img=new Image();
+ const url=URL.createObjectURL(
+ new Blob([svg],{type:"image/svg+xml;charset=utf-8"})
+ );
+ img.onload=()=>{
+ URL.revokeObjectURL(url);
+ resolve(img);
+ };
+ img.onerror=()=>{
+ URL.revokeObjectURL(url);
+ reject(new Error("SVG"));
+ };
+ img.src=url;
+ });
+}
+
+const cache={};
+
+function getIcon(mode){
+ if(!cache[mode]){
+ cache[mode]=loadSVG(iconSVG(mode));
+ }
+ return cache[mode];
+}
+
+function text(value,x,y,size,color,align="right",
+ family="Alexandria",weight=700){
+ ctx.save();
+ ctx.fillStyle=color;
+ ctx.textAlign=align;
+ ctx.textBaseline="middle";
+ ctx.direction=family==="Inter"?"ltr":"rtl";
+ ctx.font=`${weight} ${size}px ${family},Arial,sans-serif`;
+ ctx.fillText(value,x,y);
+ ctx.restore();
+}
+
+function lines(value,maxWidth,size){
+ ctx.font=`800 ${size}px Alexandria,Arial,sans-serif`;
+ const words=String(value).trim().split(/\s+/);
+ const result=[];
+ let current="";
+ words.forEach(word=>{
+ const next=current?current+" "+word:word;
+ if(current&&ctx.measureText(next).width>maxWidth){
+ result.push(current);
+ current=word;
+ }else{
+ current=next;
+ }
+ });
+ if(current)result.push(current);
+ return result;
+}
+
+function paragraph(value,x,y,maxWidth,size,
+ color,maxLines=3){
+ let arr=lines(value,maxWidth,size);
+ while(
+ (arr.length>maxLines||
+ arr.some(s=>ctx.measureText(s).width>maxWidth))
+ &&size>16){
+ size-=2;
+ arr=lines(value,maxWidth,size);
+ }
+ arr.slice(0,maxLines).forEach((s,i)=>{
+ text(s,x,y+i*size*1.55,size,color,
+ "right","Alexandria",800);
+ });
+}
+
+function background(w,h){
+ const theme=$("theme").value;
+ const colors={
+ navy:["#071B35","#0A3850"],
+ green:["#033E34","#00875D"],
+ blue:["#071B35","#245BC1"]
+ }[theme];
+
+ const gradient=ctx.createLinearGradient(0,0,w,h);
+ gradient.addColorStop(0,colors[0]);
+ gradient.addColorStop(1,colors[1]);
+ ctx.fillStyle=gradient;
+ ctx.fillRect(0,0,w,h);
+
+ ctx.save();
+
+ const radius=Math.max(w,h);
+
+ for(let i=0;i<9;i++){
+ ctx.beginPath();
+ ctx.strokeStyle="rgba(255,255,255,.055)";
+ ctx.lineWidth=Math.max(2,w*.0018);
+ ctx.arc(w*.05,h*.12,
+ radius*(.12+i*.05),0,Math.PI*2);
+ ctx.stroke();
+ }
+
+ const glow=ctx.createRadialGradient(
+ w*.15,h*.8,0,w*.15,h*.8,radius*.6);
+ glow.addColorStop(0,"rgba(0,175,119,.30)");
+ glow.addColorStop(1,"rgba(0,175,119,0)");
+ ctx.fillStyle=glow;
+ ctx.fillRect(0,0,w,h);
+ ctx.restore();
+}
+
+function drawPhoto(img,w,h){
+ const scale=Math.max(w/img.width,h/img.height);
+ const iw=img.width*scale;
+ const ih=img.height*scale;
+
+ ctx.drawImage(img,(w-iw)/2,(h-ih)/2,iw,ih);
+
+ const g=ctx.createLinearGradient(0,0,0,h);
+ g.addColorStop(0,"rgba(7,27,53,.55)");
+ g.addColorStop(.35,"rgba(7,27,53,.23)");
+ g.addColorStop(1,"rgba(7,27,53,.97)");
+
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,w,h);
+}
+
+function stripe(w,h){
+ const thickness=Math.max(8,h*.012);
+ ctx.fillStyle="#00875D";
+ ctx.fillRect(0,h-thickness,w*.65,thickness);
+ ctx.fillStyle="#F4C64E";
+ ctx.fillRect(w*.65,h-thickness,w*.24,thickness);
+ ctx.fillStyle="#D93848";
+ ctx.fillRect(w*.89,h-thickness,w*.11,thickness);
+}
+
+function drawIcon(img,x,y,size){
+ ctx.drawImage(img,x,y,size,size*540/560);
+}
+
+async function render(){
+ const id=++version;
+ const f=formats[+$("type").value];
+ const [,name,w,h,kind]=f;
+
+ $("status").textContent="";
+
+ const editable=["post","vertical","wide"].includes(kind);
+ $("editor").style.display=editable?"block":"none";
+
+ const logoKinds=[
+ "logo","white","dark","watermark","icon","horizontal"
+ ];
+
+ $("theme").disabled=logoKinds.includes(kind);
+
+ const [normal,white,dark]=await Promise.all([
+ getIcon("normal"),getIcon("white"),getIcon("dark")
+ ]);
+
+ if(id!==version)return;
+
+ canvas.width=w;
+ canvas.height=h;
+ ctx.clearRect(0,0,w,h);
+ $("size").textContent=`${w} × ${h} px • MSAR-${name}.png`;
+
+ if(["logo","white","dark"].includes(kind)){
+ const img=kind==="white"?white:
+ kind==="dark"?dark:normal;
+
+ drawIcon(img,w*.14,h*.055,w*.72);
+
+ text("MSAR",w*.5,h*.84,w*.19,
+ kind==="white"?"#FFFFFF":"#071B35",
+ "center","Inter",900);
+ return;
+ }
+
+ if(kind==="icon"||kind==="watermark"){
+ ctx.save();
+ ctx.globalAlpha=kind==="watermark"?.45:1;
+ drawIcon(kind==="watermark"?white:normal,
+ w*.035,h*.045,w*.93);
+ ctx.restore();
+ return;
+ }
+
+ if(kind==="horizontal"){
+ drawIcon(normal,w*.035,h*.05,h*.90);
+ text("MSAR",w*.65,h*.32,h*.34,
+ "#071B35","center","Inter",900);
+ text("رابطة الطلاب الموريتانيين في روسيا",
+ w*.65,h*.65,h*.086,
+ "#071B35","center");
+ text("Mauritanian Students Association in Russia",
+ w*.65,h*.81,h*.063,
+ "#00875D","center","Inter",700);
+ return;
+ }
+
+ background(w,h);
+
+ if(kind==="profile"){
+ drawIcon(normal,w*.135,h*.055,w*.73);
+ text("MSAR",w*.5,h*.82,w*.17,
+ "#FFFFFF","center","Inter",900);
+ return;
+ }
+
+ if(kind==="youtube"){
+ drawIcon(normal,510,510,420);
+ text("MSAR",1510,620,170,
+ "#FFFFFF","center","Inter",900);
+ text("رابطة الطلاب الموريتانيين في روسيا",
+ 1510,782,46,"#FFFFFF","center");
+ text("Your Trusted Student Network in Russia",
+ 1510,855,33,"#F4C64E","center","Inter",700);
+ stripe(w,h);
+ return;
+ }
+
+ if(kind==="cover"){
+ const s=Math.min(h*.70,w*.29);
+ drawIcon(normal,w*.10,(h-s*.96)/2,s);
+
+ text("MSAR",w*.675,h*.32,
+ Math.min(w*.13,h*.31),
+ "#FFFFFF","center","Inter",900);
+
+ text("رابطة الطلاب الموريتانيين في روسيا",
+ w*.675,h*.58,
+ Math.min(w*.028,h*.075),
+ "#FFFFFF","center");
+
+ text("Mauritanian Students Association in Russia",
+ w*.675,h*.71,
+ Math.min(w*.020,h*.05),
+ "#d8e9ef","center","Inter",600);
+
+ text("Your Trusted Student Network in Russia",
+ w*.675,h*.83,
+ Math.min(w*.018,h*.045),
+ "#F4C64E","center","Inter",700);
+
+ stripe(w,h);
+ return;
+ }
+
+ if(photo)drawPhoto(photo,w,h);
+
+ const wide=kind==="wide";
+ const vertical=kind==="vertical";
+ const unit=Math.min(w,h);
+
+ const top=vertical?h*.105:h*.055;
+ const iconSize=unit*(wide?.19:.16);
+
+ drawIcon(white,w*.065,top,iconSize);
+
+ text("MSAR",
+ w*.065+iconSize*1.05,
+ top+iconSize*.50,
+ iconSize*.47,
+ "#FFFFFF","left","Inter",900);
+
+ const right=vertical?w*.84:w*.92;
+ const y=vertical?h*.49:wide?h*.41:h*.49;
+
+ const tagSize=unit*.036;
+
+ text($("tag").value,right,y-tagSize*1.85,
+ tagSize,"#F4C64E");
+
+ ctx.fillStyle=name.includes("Breaking")?
+ "#D93848":"#00875D";
+ ctx.fillRect(right-unit*.19,y-unit*.025,
+ unit*.19,unit*.012);
+
+ paragraph($("title").value,
+ right,y+unit*.065,
+ vertical?w*.72:w*.82,
+ unit*(wide?.090:.078),
+ "#FFFFFF",2);
+
+ paragraph($("subtitle").value,
+ right,y+unit*.285,
+ vertical?w*.72:w*.82,
+ unit*.032,
+ "#D9ECED",2);
+
+ const footerY=vertical?h*.84:h*.93;
+
+ text("Mauritanian Students Association in Russia",
+ w*.5,footerY,
+ Math.min(w*.026,h*.031),
+ "#D7E7EA","center","Inter",600);
+
+ stripe(w,h);
+}
+
+function update(){
+ render().catch(()=>{
+ $("status").textContent=
+ "تعذر إنشاء المعاينة. أعد تحميل الصفحة.";
+ });
+}
+
+$("type").addEventListener("change",()=>{
+ const f=formats[+$("type").value];
+ if(f[5])$("tag").value=f[5];
+ update();
+});
+
+["title","subtitle","tag","theme"].forEach(id=>{
+ $(id).addEventListener("input",update);
+});
+
+$("photo").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ if(file.size>15*1024*1024){
+ $("status").textContent=
+ "اختر صورة أصغر من 15 MB.";
+ return;
+ }
+
+ const img=new Image();
+ const url=URL.createObjectURL(file);
+
+ img.onload=()=>{
+ URL.revokeObjectURL(url);
+ photo=img;
+ update();
+ };
+
+ img.onerror=()=>{
+ URL.revokeObjectURL(url);
+ $("status").textContent=
+ "تعذر فتح الصورة. جرّب PNG أو JPEG.";
+ };
+
+ img.src=url;
+});
+
+$("remove").onclick=()=>{
+ photo=null;
+ $("photo").value="";
+ update();
+};
+
+function saveBlob(blob,name){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=name;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+function pngBlob(){
+ return new Promise((resolve,reject)=>{
+ canvas.toBlob(blob=>{
+ if(blob)resolve(blob);
+ else reject(new Error("PNG"));
+ },"image/png");
+ });
+}
+
+function filename(){
+ return "MSAR-"+formats[+$("type").value][1]+".png";
+}
+
+$("download").onclick=async()=>{
+ try{
+ const blob=await pngBlob();
+ saveBlob(blob,filename());
+ $("status").textContent=
+ "تم طلب التنزيل. تحقق من مجلد التنزيلات.";
+ }catch{
+ $("status").textContent=
+ "تعذر إنشاء الملف. أعد المحاولة.";
+ }
+};
+
+$("share").onclick=async()=>{
+ try{
+ const blob=await pngBlob();
+ const file=new File([blob],filename(),
+ {type:"image/png"});
+
+ if(navigator.canShare&&
+ navigator.canShare({files:[file]})){
+ await navigator.share({files:[file]});
+ }else{
+ saveBlob(blob,filename());
+ $("status").textContent=
+ "المشاركة غير مدعومة؛ استخدم الملف المنزّل.";
+ }
+ }catch(e){
+ if(e.name!=="AbortError"){
+ $("status").textContent=
+ "استخدم زر تنزيل PNG بدل المشاركة.";
+ }
+ }
+};
+
+$("svg").onclick=()=>{
+ const kind=formats[+$("type").value][4];
+ const mode=kind==="white"?"white":
+ kind==="dark"?"dark":"normal";
+ const icon=kind==="icon"||kind==="watermark";
+ const svg=icon?iconSVG(
+ kind==="watermark"?"white":mode
+ ):fullSVG(mode);
+
+ saveBlob(new Blob([svg],
+ {type:"image/svg+xml;charset=utf-8"}),
+ icon?"MSAR-Icon-"+mode+".svg":
+ "MSAR-Logo-"+mode+".svg");
+};
+
+update();
+
+if(document.fonts){
+ document.fonts.ready.then(update);
+}
+</script>
+</body>
+</html>
