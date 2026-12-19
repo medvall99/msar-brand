@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1600" height="1600"
+     viewBox="0 0 1000 1000">
+
+  <g transform="translate(100 80)">
+
+    <!-- Emerald structure -->
+    <path
+      d="M75 620
+         L75 195
+         Q75 145 125 145
+         H192
+         Q216 145 232 164
+         L405 360
+         L313 463
+         L207 341
+         L207 620
+         Z"
+      fill="#00A878"/>
+
+    <!-- Blue ascending structure -->
+    <path
+      d="M260 490
+         L555 159
+         Q568 145 592 145
+         H667
+         Q717 145 717 195
+         V620
+         H585
+         V336
+         L355 594
+         Q339 612 322 594
+         Z"
+      fill="#2864F0"/>
+
+    <!-- Golden signature star -->
+    <path
+      d="M401 44
+         L420 101
+         L478 120
+         L420 139
+         L401 196
+         L382 139
+         L324 120
+         L382 101
+         Z"
+      fill="#FFCA45"/>
+
+    <!-- Custom geometric wordmark -->
+    <g transform="translate(75 710)"
+       fill="none"
+       stroke="#081B33"
+       stroke-width="25"
+       stroke-linejoin="round"
+       stroke-linecap="square">
+
+      <path d="M12 125 V12 L69 79 L126 12 V125"/>
+
+      <path d="M292 13 H211
+               Q177 13 177 42
+               Q177 69 211 69
+               H258
+               Q292 69 292 97
+               Q292 125 258 125
+               H177"/>
+
+      <path d="M341 125 L398 12 L455 125
+               M365 84 H431"/>
+
+      <path d="M510 125 V13 H578
+               Q620 13 620 45
+               Q620 76 578 76
+               H510
+               M574 76 L628 125"/>
+    </g>
+  </g>
+</svg>
