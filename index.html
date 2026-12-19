@@ -307,73 +307,62 @@ formats.forEach((item,i)=>{
 });
 
 function mark(mode="normal"){
- const mono=mode==="white"||mode==="dark";
- const green=mode==="white"?"#ffffff":
- mode==="dark"?"#071B35":"#00875D";
- const blue=mono?green:"#245BC1";
- const gold=mono?green:"#F4C64E";
- const red=mono?green:"#D93848";
+
+ const mono =
+  mode==="white" || mode==="dark";
+
+ const green =
+  mode==="white" ? "#FFFFFF" :
+  mode==="dark" ? "#081B33" :
+  "#00A878";
+
+ const blue =
+  mono ? green : "#2864F0";
+
+ const gold =
+  mono ? green : "#FFCA45";
 
  return `
- <g fill="none" stroke-linecap="round"
- stroke-linejoin="round">
- <path d="M101 318
- C70 213 126 99 231 67
- C331 36 442 91 475 192"
- stroke="${green}" stroke-width="29"/>
+ <g transform="translate(0 28) scale(0.70)">
 
- <path d="M494 244
- C502 293 480 350 444 389"
- stroke="${blue}" stroke-width="29"/>
+   <path
+    d="M75 620
+       L75 195
+       Q75 145 125 145
+       H192
+       Q216 145 232 164
+       L405 360
+       L313 463
+       L207 341
+       L207 620 Z"
+    fill="${green}"/>
 
- <path d="M105 366
- Q117 385 136 399"
- stroke="${red}" stroke-width="20"/>
+   <path
+    d="M260 490
+       L555 159
+       Q568 145 592 145
+       H667
+       Q717 145 717 195
+       V620
+       H585
+       V336
+       L355 594
+       Q339 612 322 594 Z"
+    fill="${blue}"/>
 
- <path d="M159 142
- C130 233 183 313 290 313
- C389 313 443 232 411 142
- C399 216 354 255 286 255
- C218 255 171 216 159 142Z"
- fill="${gold}"/>
+   <path
+    d="M401 44
+       L420 101
+       L478 120
+       L420 139
+       L401 196
+       L382 139
+       L324 120
+       L382 101 Z"
+    fill="${gold}"/>
 
- <path d="M286 103
- L301 143 L344 145
- L310 172 L321 214
- L286 190 L251 214
- L262 172 L228 145
- L271 143Z"
- fill="${gold}"/>
-
- <path d="M111 299
- Q203 289 285 346
- L285 456
- Q213 396 111 401Z"
- fill="${green}"/>
-
- <path d="M299 346
- Q376 289 468 299
- L468 401
- Q377 396 299 456Z"
- fill="${blue}"/>
-
- <path d="M125 425
- Q215 421 283 477"
- stroke="${green}" stroke-width="13"/>
-
- <path d="M457 425
- Q373 421 301 477"
- stroke="${blue}" stroke-width="13"/>
  </g>`;
 }
-
-function iconSVG(mode="normal"){
- return `<svg xmlns="http://www.w3.org/2000/svg"
- width="560" height="540" viewBox="0 0 560 540">
- ${mark(mode)}
- </svg>`;
-}
-
 function fullSVG(mode="normal"){
  const color=mode==="white"?"#FFFFFF":"#071B35";
  return `<svg xmlns="http://www.w3.org/2000/svg"
