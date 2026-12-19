@@ -2,813 +2,3005 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+
 <meta name="viewport"
- content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071B35">
-<title>MSAR Brand Studio</title>
+content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta name="theme-color" content="#081B33">
+
+<title>MSAR — Brand Studio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com"
- crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Inter:wght@500;700;800;900&display=swap"
- rel="stylesheet">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800;900&display=swap"
+rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
+
 :root{
- --navy:#071B35;
- --green:#00875D;
- --gold:#F4C64E;
+ --navy:#081B33;
+ --green:#00A878;
+ --blue:#2864F0;
+ --gold:#FFCA45;
+ --red:#E44958;
+ --white:#FFFFFF;
+ --bg:#F1F5F8;
+ --muted:#708096;
+ --border:#E1E8EF;
 }
+
+*{
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+
 body{
  margin:0;
- background:#eff4f6;
- color:var(--navy);
  font-family:Alexandria,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--navy);
 }
-header{
- background:linear-gradient(120deg,#071B35,#064B43);
- padding:35px 20px;
- color:white;
-}
-header small{
- color:#F4C64E;
- font-family:Inter,Arial,sans-serif;
- letter-spacing:3px;
-}
-header h1{
- margin:12px 0;
- font-size:27px;
-}
-header p{
- margin:0;
- font-size:12px;
- line-height:2;
- color:#d1e9e2;
-}
-main{
- max-width:1050px;
- margin:auto;
- padding:18px;
-}
-.panel{
- background:white;
- border-radius:21px;
- padding:20px;
- margin-bottom:18px;
- box-shadow:0 6px 30px #071B3509;
-}
-h2{
- font-size:17px;
- margin:0 0 20px;
-}
-label{
- display:block;
- font-size:13px;
- font-weight:600;
- margin:15px 0 8px;
-}
-input,select,button{
- width:100%;
+
+button,input,select,textarea{
  font:inherit;
- font-size:16px;
- padding:14px;
- border:1px solid #d8e2e7;
- border-radius:12px;
- background:#f8fafb;
- color:#071B35;
 }
+
 button{
  cursor:pointer;
- font-weight:700;
- background:#00875D;
- color:white;
- border:none;
- margin-top:10px;
+ transition:.2s ease;
 }
-button.secondary{background:#10294b}
-button.light{background:#e7f2ef;color:#07523e}
-button:disabled{opacity:.5}
-.preview{
+
+button:active{
+ transform:scale(.98);
+}
+
+button:disabled{
+ opacity:.55;
+ cursor:wait;
+}
+
+header{
+ background:
+ radial-gradient(
+ circle at 15% 20%,
+ #124F59,
+ transparent 50%
+ ),
+ linear-gradient(
+ 135deg,
+ #081B33,
+ #071626
+ );
+ color:white;
+ padding:30px 22px 48px;
+ position:relative;
+ overflow:hidden;
+}
+
+header:after{
+ content:"";
+ position:absolute;
+ width:350px;
+ height:350px;
+ border:1px solid #ffffff15;
+ border-radius:50%;
+ left:-140px;
+ bottom:-200px;
+ box-shadow:
+ 0 0 0 35px #ffffff05,
+ 0 0 0 70px #ffffff05,
+ 0 0 0 105px #ffffff05;
+ pointer-events:none;
+}
+
+.header-inner{
+ max-width:1200px;
+ margin:auto;
+ position:relative;
+ z-index:1;
+}
+
+.brand-row{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ direction:ltr;
+}
+
+#headerLogo{
+ width:68px;
+ height:68px;
+}
+
+#headerLogo svg{
+ width:100%;
+ height:100%;
+}
+
+.brand-title{
+ font-family:Inter,Arial,sans-serif;
+ font-weight:900;
+ font-size:25px;
+ letter-spacing:2px;
+}
+
+.brand-sub{
+ font-family:Inter,Arial,sans-serif;
+ font-size:10px;
+ letter-spacing:3px;
+ color:#9CDCCB;
+ margin-top:4px;
+}
+
+header h1{
+ font-size:26px;
+ margin:27px 0 10px;
+ line-height:1.6;
+}
+
+header p{
+ font-size:12px;
+ line-height:2;
+ margin:0;
+ color:#B8CBDB;
+}
+
+.version{
+ display:inline-flex;
+ align-items:center;
+ background:#FFFFFF12;
+ border:1px solid #FFFFFF22;
+ border-radius:30px;
+ padding:7px 13px;
+ font-size:10px;
+ margin-top:17px;
+ direction:ltr;
+ font-family:Inter,Arial,sans-serif;
+ letter-spacing:1px;
+}
+
+main{
+ max-width:1200px;
+ margin:-24px auto 0;
+ padding:0 15px 20px;
+ position:relative;
+ z-index:2;
+}
+
+.layout{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:17px;
+}
+
+.panel{
+ background:white;
+ border:1px solid #E8EDF2;
+ border-radius:23px;
+ padding:20px;
+ box-shadow:0 8px 30px #081B3306;
+}
+
+.panel-title{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin-bottom:20px;
+}
+
+.panel-title span{
+ width:30px;
+ height:30px;
+ background:#E5F7F1;
+ border-radius:10px;
+ display:grid;
+ place-items:center;
+ color:#00825F;
+ font-family:Inter,Arial,sans-serif;
+ font-size:13px;
+ font-weight:800;
+}
+
+h2{
+ margin:0;
+ font-size:16px;
+}
+
+label{
+ display:block;
+ font-size:12px;
+ font-weight:600;
+ margin:17px 0 9px;
+}
+
+input,select,textarea{
+ width:100%;
+ border:1px solid var(--border);
+ background:#F8FAFC;
+ border-radius:13px;
+ padding:14px;
+ font-size:16px;
+ color:var(--navy);
+ outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+ border-color:var(--green);
+ box-shadow:0 0 0 3px #00A87812;
+}
+
+textarea{
+ resize:vertical;
+ min-height:90px;
+ line-height:1.9;
+}
+
+input[type="range"]{
+ padding:0;
+ accent-color:var(--green);
+}
+
+input[type="file"]{
+ font-size:12px;
+ padding:12px;
+}
+
+input::file-selector-button{
+ border:none;
+ background:#E0F2ED;
+ color:#007956;
  padding:10px;
- border-radius:15px;
+ border-radius:8px;
+ margin-left:10px;
+ cursor:pointer;
+}
+
+.tabs{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ margin-bottom:15px;
+}
+
+.tab{
+ border:1px solid var(--border);
+ background:white;
+ color:var(--navy);
+ padding:10px 12px;
+ border-radius:11px;
+ font-size:11px;
+ font-weight:600;
+}
+
+.tab.active{
+ background:var(--navy);
+ border-color:var(--navy);
+ color:white;
+}
+
+.colors{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+}
+
+.color{
+ border:3px solid white;
+ width:40px;
+ height:40px;
+ border-radius:50%;
+ box-shadow:0 0 0 1px #DDE5ED;
+}
+
+.color.active{
+ box-shadow:0 0 0 3px #00A878;
+}
+
+.preview{
+ border-radius:18px;
+ padding:12px;
  overflow:hidden;
  background-color:#fff;
  background-image:
- linear-gradient(45deg,#e7eaed 25%,transparent 25%),
- linear-gradient(-45deg,#e7eaed 25%,transparent 25%),
- linear-gradient(45deg,transparent 75%,#e7eaed 75%),
- linear-gradient(-45deg,transparent 75%,#e7eaed 75%);
+ linear-gradient(
+ 45deg,
+ #E6EBEF 25%,
+ transparent 25%
+ ),
+ linear-gradient(
+ -45deg,
+ #E6EBEF 25%,
+ transparent 25%
+ ),
+ linear-gradient(
+ 45deg,
+ transparent 75%,
+ #E6EBEF 75%
+ ),
+ linear-gradient(
+ -45deg,
+ transparent 75%,
+ #E6EBEF 75%
+ );
  background-size:20px 20px;
- background-position:0 0,0 10px,10px -10px,-10px 0;
+ background-position:
+ 0 0,
+ 0 10px,
+ 10px -10px,
+ -10px 0;
 }
-canvas{
+
+.preview.dark{
+ background:#172A41;
+}
+
+#preview svg{
  display:block;
  width:100%;
  height:auto;
- max-height:75vh;
- object-fit:contain;
+ max-height:72vh;
+ margin:auto;
 }
+
+.file-info{
+ text-align:center;
+ font-size:11px;
+ font-family:Inter,Arial,sans-serif;
+ font-weight:600;
+ color:#64748B;
+ margin:15px 0;
+ overflow-wrap:anywhere;
+}
+
+.action{
+ width:100%;
+ border:none;
+ border-radius:14px;
+ padding:16px;
+ font-weight:700;
+ font-size:14px;
+ margin-top:10px;
+ background:#00A878;
+ color:white;
+}
+
+.action:hover{
+ filter:brightness(.96);
+}
+
+.action.secondary{
+ background:#081B33;
+}
+
+.action.blue{
+ background:#2864F0;
+}
+
+.action.light{
+ background:#EAF1F5;
+ color:#081B33;
+}
+
+.action.small{
+ padding:12px;
+ font-size:12px;
+}
+
 .note{
+ font-size:11px;
+ line-height:2.1;
+ color:var(--muted);
+}
+
+#status{
  font-size:12px;
  line-height:2;
- color:#627487;
+ color:#00825F;
+ margin-top:12px;
 }
-#size{
+
+.divider{
+ height:1px;
+ background:#E8EDF3;
+ margin:20px 0;
+}
+
+.range-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.range-row output{
+ font-family:Inter,Arial,sans-serif;
+ font-size:12px;
+ color:#00825F;
+}
+
+.palette-info{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:12px;
+ direction:ltr;
+}
+
+.palette-info div{
+ flex:1;
+ min-width:72px;
  text-align:center;
- font:600 13px Inter,Arial;
- margin:12px;
+ font-family:Inter,Arial,sans-serif;
+ font-size:10px;
+ font-weight:700;
 }
-#status{
- font-size:13px;
- color:#07523e;
+
+.swatch{
+ height:40px;
+ border-radius:10px;
+ margin-bottom:8px;
+}
+
+footer{
+ padding:25px 20px 40px;
+ font-family:Inter,Arial,sans-serif;
+ color:#789;
+ font-size:11px;
+ text-align:center;
  line-height:2;
 }
-#brand{
- width:80px;
- display:block;
- margin-bottom:15px;
+
+[hidden]{
+ display:none!important;
 }
-footer{
- padding:30px;
- text-align:center;
- font:600 12px Inter,Arial;
- color:#627487;
-}
-@media(min-width:850px){
- main{
- display:grid;
- grid-template-columns:350px 1fr;
- gap:20px;
- align-items:start;
+
+@media(min-width:900px){
+
+ .layout{
+  grid-template-columns:370px 1fr;
+  align-items:start;
  }
+
+ .preview-panel{
+  position:sticky;
+  top:20px;
+ }
+
+ header{
+  padding:40px 30px 65px;
+ }
+
+ header h1{
+  font-size:34px;
+ }
+
+ .panel{
+  padding:26px;
+ }
+
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
-<div id="brand"></div>
-<small>MSAR • BRAND STUDIO</small>
+
+<div class="header-inner">
+
+<div class="brand-row">
+
+<div id="headerLogo"></div>
+
+<div>
+<div class="brand-title">MSAR</div>
+<div class="brand-sub">BRAND STUDIO</div>
+</div>
+
+</div>
+
 <h1>استوديو الهوية البصرية</h1>
+
 <p>رابطة الطلاب الموريتانيين في روسيا</p>
-<p dir="ltr">Your Trusted Student Network in Russia</p>
+
+<p dir="ltr">
+Mauritanian Students Association in Russia
+</p>
+
+<div class="version">
+MSAR DESIGN SYSTEM — V2.0
+</div>
+
+</div>
+
 </header>
 
 <main>
 
+<div class="layout">
+
 <section class="panel">
 
-<h2>تخصيص التصميم</h2>
+<div class="panel-title">
+<span>01</span>
+<h2>اختر التصميم</h2>
+</div>
 
-<label for="type">اختر الملف أو القالب</label>
-<select id="type"></select>
+<div class="tabs" id="tabs"></div>
+
+<label for="format">
+نوع التصميم
+</label>
+
+<select id="format"></select>
 
 <div id="editor">
 
-<label for="title">العنوان الرئيسي</label>
-<input id="title" maxlength="90"
- value="عنوان المنشور">
+<div class="divider"></div>
 
-<label for="subtitle">النص الفرعي</label>
-<input id="subtitle" maxlength="110"
- value="اكتب تفاصيل المنشور هنا">
+<div class="panel-title">
+<span>02</span>
+<h2>تخصيص المحتوى</h2>
+</div>
 
-<label for="tag">التصنيف</label>
-<input id="tag" maxlength="35"
- value="إعلان رسمي">
+<label for="title">
+العنوان الرئيسي
+</label>
 
-<label for="photo">إضافة صورة من الهاتف</label>
-<input type="file" id="photo"
- accept="image/png,image/jpeg,image/webp">
+<textarea
+id="title"
+maxlength="100"
+placeholder="اكتب عنوان المنشور هنا"
+>عنوان المنشور</textarea>
 
-<button class="light" id="remove">
+<label for="subtitle">
+النص الفرعي
+</label>
+
+<textarea
+id="subtitle"
+maxlength="160"
+placeholder="أدخل التفاصيل الإضافية"
+>أضف تفاصيل المنشور هنا</textarea>
+
+<label for="category">
+نوع المحتوى
+</label>
+
+<input
+id="category"
+maxlength="35"
+value="إعلان رسمي">
+
+<label for="dateText">
+التاريخ أو الموقع — اختياري
+</label>
+
+<input
+id="dateText"
+maxlength="55"
+placeholder="اكتب التاريخ أو المدينة">
+
+</div>
+
+<div id="themeSection">
+
+<div class="divider"></div>
+
+<div class="panel-title">
+<span>03</span>
+<h2>ألوان التصميم</h2>
+</div>
+
+<div class="colors" id="colors">
+
+<button
+class="color active"
+data-theme="navy"
+style="background:#081B33"
+aria-label="أزرق ليلي">
+</button>
+
+<button
+class="color"
+data-theme="green"
+style="background:#00A878"
+aria-label="أخضر">
+</button>
+
+<button
+class="color"
+data-theme="blue"
+style="background:#2864F0"
+aria-label="أزرق">
+</button>
+
+<button
+class="color"
+data-theme="light"
+style="background:#F7F9FC"
+aria-label="أبيض">
+</button>
+
+<button
+class="color"
+data-theme="black"
+style="background:#10141D"
+aria-label="أسود">
+</button>
+
+</div>
+
+</div>
+
+<div id="photoSection">
+
+<div class="divider"></div>
+
+<div class="panel-title">
+<span>04</span>
+<h2>إضافة صورة</h2>
+</div>
+
+<input
+type="file"
+id="photo"
+accept="image/jpeg,image/png,image/webp">
+
+<div id="photoOptions" hidden>
+
+<div class="range-row">
+
+<label for="zoom">تكبير الصورة</label>
+
+<output id="zoomValue">100%</output>
+
+</div>
+
+<input
+type="range"
+id="zoom"
+min="100"
+max="250"
+value="100">
+
+<div class="range-row">
+
+<label for="positionX">الموقع الأفقي</label>
+
+<output id="xValue">50%</output>
+
+</div>
+
+<input
+type="range"
+id="positionX"
+min="0"
+max="100"
+value="50">
+
+<div class="range-row">
+
+<label for="positionY">الموقع العمودي</label>
+
+<output id="yValue">50%</output>
+
+</div>
+
+<input
+type="range"
+id="positionY"
+min="0"
+max="100"
+value="50">
+
+<button
+class="action light small"
+id="removePhoto">
 إزالة الصورة
 </button>
 
 </div>
 
-<label for="theme">النمط اللوني للقالب</label>
-<select id="theme">
-<option value="navy">الأزرق الليلي</option>
-<option value="green">الأخضر المؤسسي</option>
-<option value="blue">الأزرق الملكي</option>
+</div>
+
+<div id="watermarkSection" hidden>
+
+<div class="divider"></div>
+
+<div class="range-row">
+
+<label for="opacity">
+شفافية العلامة المائية
+</label>
+
+<output id="opacityValue">35%</output>
+
+</div>
+
+<input
+type="range"
+id="opacity"
+min="5"
+max="100"
+value="35">
+
+<label for="watermarkColor">
+لون العلامة المائية
+</label>
+
+<select id="watermarkColor">
+<option value="white">أبيض</option>
+<option value="dark">داكن</option>
+<option value="normal">ملون</option>
 </select>
 
+</div>
+
+<div class="divider"></div>
+
+<button
+class="action light"
+id="reset">
+إعادة ضبط التصميم
+</button>
+
 <p class="note">
-تتم معالجة الصور داخل متصفح جهازك ولا يرفع
-هذا الملف صورك إلى قاعدة بيانات.
+تتم معالجة صورك داخل المتصفح دون رفعها
+إلى خادم تابع للاستوديو.
 </p>
 
 </section>
 
-<section class="panel">
+<section class="panel preview-panel">
 
+<div class="panel-title">
+<span>05</span>
 <h2>معاينة التصميم</h2>
-
-<div class="preview">
-<canvas id="canvas"></canvas>
 </div>
 
-<div id="size" dir="ltr"></div>
+<div class="preview" id="preview"></div>
 
-<button id="download">
-تنزيل التصميم PNG
+<div
+class="file-info"
+id="fileInfo"
+dir="ltr">
+</div>
+
+<button
+id="png"
+class="action">
+تنزيل الصورة PNG
 </button>
 
-<button class="secondary" id="share">
+<button
+id="share"
+class="action secondary">
 مشاركة أو حفظ في الصور
 </button>
 
-<button class="light" id="svg">
-تنزيل الشعار SVG
+<button
+id="svg"
+class="action blue">
+تنزيل التصميم SVG
 </button>
 
-<p id="status"></p>
+<button
+id="background"
+class="action light small">
+تبديل خلفية المعاينة
+</button>
+
+<div id="status" role="status"></div>
 
 <p class="note">
-المربعات الرمادية في المعاينة تدل على الشفافية
-ولا تظهر في الملف المحفوظ.
+خلفية المربعات الرمادية توضح المناطق الشفافة
+ولا تُحفظ ضمن التصميم. كل ملف يتم تنزيله
+بصورة مستقلة.
 </p>
 
+<div class="divider"></div>
+
+<h2>ألوان الهوية البصرية</h2>
+
+<div class="palette-info">
+
+<div>
+<div class="swatch"
+style="background:#00A878"></div>
+#00A878
+</div>
+
+<div>
+<div class="swatch"
+style="background:#081B33"></div>
+#081B33
+</div>
+
+<div>
+<div class="swatch"
+style="background:#2864F0"></div>
+#2864F0
+</div>
+
+<div>
+<div class="swatch"
+style="background:#FFCA45"></div>
+#FFCA45
+</div>
+
+<div>
+<div class="swatch"
+style="background:#E44958"></div>
+#E44958
+</div>
+
+</div>
+
 </section>
+
+</div>
 
 </main>
 
 <footer>
-MSAR — VISUAL IDENTITY STUDIO
+
+<strong>MSAR BRAND STUDIO</strong>
+
+<br>
+
+Mauritanian Students Association in Russia
+
+<br>
+
+Your Trusted Student Network in Russia
+
 </footer>
 
 <script>
+
+"use strict";
+
 const $=id=>document.getElementById(id);
 
-const canvas=$("canvas");
-const ctx=canvas.getContext("2d");
+const NS="http://www.w3.org/2000/svg";
 
-const formats=[
-["الشعار الأساسي","Logo-Primary",1600,1600,"logo"],
-["الشعار الأبيض","Logo-White",1600,1600,"white"],
-["الشعار الداكن","Logo-Dark",1600,1600,"dark"],
-["رمز الشعار","Logo-Icon",1200,1200,"icon"],
-["الشعار الأفقي","Logo-Horizontal",2400,800,"horizontal"],
-["العلامة المائية","Watermark",1200,1200,"watermark"],
-["أيقونة الموقع","Favicon",512,512,"icon"],
-["صورة الحساب الرسمية","Profile",1080,1080,"profile"],
+const COLORS={
 
-["Facebook — غلاف الصفحة","Facebook-Cover",1640,624,"cover"],
-["Facebook — صورة الحساب","Facebook-Profile",1080,1080,"profile"],
-["Facebook — خبر","Facebook-News",1080,1350,"post","خبر"],
-["Facebook — إعلان","Facebook-Notice",1080,1350,"post","إعلان رسمي"],
-["Facebook — فعالية","Facebook-Event",1080,1350,"post","فعاليات"],
-["Facebook — مناسبة","Facebook-Occasion",1080,1080,"post","مناسبة"],
-["Facebook — تهنئة","Facebook-Greeting",1080,1080,"post","تهنئة"],
+ green:"#00A878",
+ blue:"#2864F0",
+ navy:"#081B33",
+ gold:"#FFCA45",
+ white:"#FFFFFF",
+ red:"#E44958"
 
-["Instagram — صورة الحساب","Instagram-Profile",1080,1080,"profile"],
-["Instagram — منشور","Instagram-Post",1080,1350,"post","MSAR"],
-["Instagram — قصة","Instagram-Story",1080,1920,"vertical","قصة"],
-["Instagram — غلاف ريلز","Instagram-Reels",1080,1920,"vertical","REELS"],
-["Instagram — معلومة","Instagram-Tips",1080,1350,"post","معلومة طلابية"],
-["Instagram — عاجل","Instagram-Breaking",1080,1350,"post","عاجل"],
-["Instagram — Highlights","Instagram-Highlights",1080,1080,"profile"],
+};
 
-["YouTube — غلاف القناة","YouTube-Banner",2560,1440,"youtube"],
-["YouTube — صورة الحساب","YouTube-Profile",1080,1080,"profile"],
-["YouTube — فيديو","YouTube-Thumbnail",1280,720,"wide","فيديو"],
-["YouTube — بودكاست","YouTube-Podcast",1280,720,"wide","بودكاست"],
-["YouTube — مقابلة","YouTube-Interview",1280,720,"wide","مقابلة"],
-["YouTube — فلوغ","YouTube-Vlog",1280,720,"wide","VLOG"],
-["YouTube — تغطية","YouTube-Coverage",1280,720,"wide","تغطية"],
-["YouTube — علامة مائية","YouTube-Watermark",500,500,"watermark"],
+const themes={
 
-["TikTok — صورة الحساب","TikTok-Profile",1080,1080,"profile"],
-["TikTok — غلاف فيديو","TikTok-Cover",1080,1920,"vertical","MSAR"],
-["TikTok — تعليم","TikTok-Education",1080,1920,"vertical","تعليم"],
-["TikTok — مقابلة","TikTok-Interview",1080,1920,"vertical","مقابلة"],
-["TikTok — تحديات","TikTok-Challenge",1080,1920,"vertical","تحديات"],
+ navy:{
+  a:"#081B33",
+  b:"#0B3950",
+  text:"#FFFFFF",
+  sub:"#C4D5E5",
+  accent:"#00C493"
+ },
 
-["الموقع — الرئيسية","Website-Home",1920,1080,"cover"],
-["الموقع — الأخبار","Website-News",1920,720,"wide","الأخبار"],
-["الموقع — الخدمات","Website-Services",1920,720,"wide","خدمات الطلاب"],
-["الموقع — الفعاليات","Website-Events",1920,720,"wide","الفعاليات"],
-["الموقع — المعرفة","Website-Knowledge",1920,720,"wide","مركز المعرفة"],
-["الموقع — الإعلام","Website-Media",1920,720,"wide","الإعلام"],
-["الموقع — مشاركة الروابط","Open-Graph",1200,630,"cover"]
-];
+ green:{
+  a:"#032F2A",
+  b:"#007D5D",
+  text:"#FFFFFF",
+  sub:"#D4F1E8",
+  accent:"#FFCA45"
+ },
+
+ blue:{
+  a:"#081B33",
+  b:"#1D51BC",
+  text:"#FFFFFF",
+  sub:"#D5E3FF",
+  accent:"#FFCA45"
+ },
+
+ light:{
+  a:"#FFFFFF",
+  b:"#EAF2F8",
+  text:"#081B33",
+  sub:"#43566D",
+  accent:"#00845F"
+ },
+
+ black:{
+  a:"#0B1018",
+  b:"#202B3A",
+  text:"#FFFFFF",
+  sub:"#D1DBE6",
+  accent:"#FFCA45"
+ }
+
+};
+
+let theme="navy";
+
+let currentGroup="Logo";
+
+let currentSVG="";
 
 let photo=null;
-let version=0;
 
-formats.forEach((item,i)=>{
- const option=document.createElement("option");
- option.value=i;
- option.textContent=item[0];
- $("type").appendChild(option);
-});
+let selection=null;
+
+let busy=false;
+
+/* ==========================
+   DESIGN FORMATS
+   ========================== */
+
+const groups={
+
+ Logo:"الشعارات",
+ Facebook:"Facebook",
+ Instagram:"Instagram",
+ YouTube:"YouTube",
+ TikTok:"TikTok",
+ Website:"الموقع",
+ Official:"الرابطة"
+
+};
+
+const formats=[];
+
+function add(
+ group,
+ label,
+ name,
+ width,
+ height,
+ kind,
+ tag=""
+){
+
+ formats.push({
+  group,
+  label,
+  name,
+  width,
+  height,
+  kind,
+  tag
+ });
+
+}
+
+/* Logos */
+
+add("Logo","الشعار الأساسي",
+"Logo-Primary",1600,1600,"logo");
+
+add("Logo","الشعار الأبيض",
+"Logo-White",1600,1600,"white");
+
+add("Logo","الشعار الداكن",
+"Logo-Dark",1600,1600,"dark");
+
+add("Logo","رمز الشعار فقط",
+"Logo-Icon",1600,1600,"icon");
+
+add("Logo","الكتابة الهندسية MSAR",
+"Logo-Wordmark",1800,500,"word");
+
+add("Logo","الشعار الأفقي",
+"Logo-Horizontal",2400,800,"horizontal");
+
+add("Logo","العلامة المائية",
+"Watermark",1200,1200,"watermark");
+
+add("Logo","صورة الحساب الرسمية",
+"Profile",1080,1080,"profile");
+
+add("Logo","أيقونة الموقع",
+"Favicon",512,512,"icon");
+
+/* Facebook */
+
+add("Facebook","غلاف الصفحة",
+"Facebook-Cover",1640,624,"cover");
+
+add("Facebook","صورة الحساب",
+"Facebook-Profile",1080,1080,"profile");
+
+add("Facebook","منشور إخباري",
+"Facebook-News",1080,1350,"news","أخبار الرابطة");
+
+add("Facebook","إعلان رسمي",
+"Facebook-Notice",1080,1350,"official","إعلان رسمي");
+
+add("Facebook","إعلان فعالية",
+"Facebook-Event",1080,1350,"event","فعالية");
+
+add("Facebook","تهنئة",
+"Facebook-Greeting",1080,1080,"greeting","تهنئة");
+
+add("Facebook","خبر عاجل",
+"Facebook-Breaking",1080,1350,"breaking","عاجل");
+
+/* Instagram */
+
+add("Instagram","صورة الحساب",
+"Instagram-Profile",1080,1080,"profile");
+
+add("Instagram","منشور رئيسي",
+"Instagram-Post",1080,1350,"news","MSAR");
+
+add("Instagram","قصة Story",
+"Instagram-Story",1080,1920,"vertical","MSAR");
+
+add("Instagram","غلاف Reels",
+"Instagram-Reels",1080,1920,"vertical","REELS");
+
+add("Instagram","معلومة طلابية",
+"Instagram-Tips",1080,1350,"official","دليل الطالب");
+
+add("Instagram","إعلان رسمي",
+"Instagram-Official",1080,1350,"official","إعلان رسمي");
+
+add("Instagram","غلاف Highlights",
+"Instagram-Highlights",1080,1080,"highlight","الخدمات");
+
+add("Instagram","غلاف Carousel",
+"Instagram-Carousel",1080,1350,"event","دليل الطالب");
+
+/* YouTube */
+
+add("YouTube","غلاف القناة",
+"YouTube-Banner",2560,1440,"youtube");
+
+add("YouTube","صورة الحساب",
+"YouTube-Profile",1080,1080,"profile");
+
+add("YouTube","صورة مصغرة",
+"YouTube-Thumbnail",1280,720,"wide","MSAR");
+
+add("YouTube","البودكاست",
+"YouTube-Podcast",1280,720,"podcast","MSAR TALKS");
+
+add("YouTube","المقابلات",
+"YouTube-Interview",1280,720,"wide","MSAR SPOTLIGHT");
+
+add("YouTube","الفلوغات",
+"YouTube-Vlog",1280,720,"wide","MSAR LIFE");
+
+add("YouTube","التغطيات",
+"YouTube-Coverage",1280,720,"wide","MSAR LIVE");
+
+add("YouTube","المحتوى التعليمي",
+"YouTube-Education",1280,720,"wide","MSAR ACADEMY");
+
+add("YouTube","علامة مائية",
+"YouTube-Watermark",500,500,"watermark");
+
+/* TikTok */
+
+add("TikTok","صورة الحساب",
+"TikTok-Profile",1080,1080,"profile");
+
+add("TikTok","غلاف فيديو",
+"TikTok-Cover",1080,1920,"vertical","MSAR");
+
+add("TikTok","محتوى تعليمي",
+"TikTok-Education",1080,1920,"vertical","تعليم");
+
+add("TikTok","مقابلات",
+"TikTok-Interview",1080,1920,"vertical","مقابلة");
+
+add("TikTok","تحديات",
+"TikTok-Challenge",1080,1920,"vertical","تحديات");
+
+/* Website */
+
+add("Website","غلاف الموقع الرئيسي",
+"Website-Home",1920,1080,"cover");
+
+add("Website","غلاف الأخبار",
+"Website-News",1920,720,"wide","الأخبار");
+
+add("Website","غلاف الخدمات",
+"Website-Services",1920,720,"wide","خدمات الطلاب");
+
+add("Website","غلاف الفعاليات",
+"Website-Events",1920,720,"wide","الفعاليات");
+
+add("Website","غلاف مركز المعرفة",
+"Website-Knowledge",1920,720,"wide","مركز المعرفة");
+
+add("Website","غلاف الإعلام",
+"Website-Media",1920,720,"wide","الإعلام");
+
+add("Website","مشاركة روابط الموقع",
+"Website-OpenGraph",1200,630,"cover");
+
+/* Association */
+
+add("Official","بيان رسمي",
+"Official-Statement",1080,1350,"official","بيان رسمي");
+
+add("Official","إعلان مهم",
+"Official-Announcement",1080,1350,"breaking","إعلان مهم");
+
+add("Official","دعوة لحضور فعالية",
+"Official-Invitation",1080,1350,"event","دعوة");
+
+add("Official","تهنئة بالمناسبات",
+"Official-Greeting",1080,1080,"greeting","تهنئة");
+
+add("Official","ترحيب بالطلاب الجدد",
+"Official-Welcome",1080,1350,"news","أهلًا وسهلًا");
+
+add("Official","إعلان دورة تعليمية",
+"Official-Course",1080,1350,"event","دورة تعليمية");
+
+/* ==========================
+   LOGO A + B
+   ========================== */
 
 function mark(mode="normal"){
 
- const mono =
-  mode==="white" || mode==="dark";
+ const mono=mode!=="normal";
 
- const green =
-  mode==="white" ? "#FFFFFF" :
-  mode==="dark" ? "#081B33" :
-  "#00A878";
+ const green=
+ mode==="white"?"#FFFFFF":
+ mode==="dark"?"#081B33":"#00A878";
 
- const blue =
-  mono ? green : "#2864F0";
+ const blue=mono?green:"#2864F0";
 
- const gold =
-  mono ? green : "#FFCA45";
+ const gold=mono?green:"#FFCA45";
 
  return `
- <g transform="translate(0 28) scale(0.70)">
 
-   <path
-    d="M75 620
-       L75 195
-       Q75 145 125 145
-       H192
-       Q216 145 232 164
-       L405 360
-       L313 463
-       L207 341
-       L207 620 Z"
-    fill="${green}"/>
+ <g>
 
-   <path
-    d="M260 490
-       L555 159
-       Q568 145 592 145
-       H667
-       Q717 145 717 195
-       V620
-       H585
-       V336
-       L355 594
-       Q339 612 322 594 Z"
-    fill="${blue}"/>
+ <path
+ d="M42 466
+ V151
+ Q42 123 70 123
+ H132
+ Q148 123 160 137
+ L301 304
+ L236 382
+ L137 263
+ V466 Z"
+ fill="${green}"/>
 
-   <path
-    d="M401 44
-       L420 101
-       L478 120
-       L420 139
-       L401 196
-       L382 139
-       L324 120
-       L382 101 Z"
-    fill="${gold}"/>
+ <path
+ d="M200 389
+ L405 139
+ Q418 123 437 123
+ H490
+ Q518 123 518 151
+ V466
+ H423
+ V267
+ L269 455
+ Q256 470 243 455 Z"
+ fill="${blue}"/>
+
+ <path
+ d="M280 20
+ C288 73 302 87 356 95
+ C302 103 288 117 280 170
+ C272 117 258 103 204 95
+ C258 87 272 73 280 20Z"
+ fill="${gold}"/>
 
  </g>`;
+
 }
-function fullSVG(mode="normal"){
- const color=mode==="white"?"#FFFFFF":"#071B35";
- return `<svg xmlns="http://www.w3.org/2000/svg"
- viewBox="0 0 700 700" width="1600" height="1600">
- <g transform="translate(70 0)">${mark(mode)}</g>
- <text x="350" y="613"
- font-family="Arial,sans-serif"
- font-weight="900" font-size="132"
- letter-spacing="12"
- text-anchor="middle" fill="${color}">MSAR</text>
+
+function wordmark(color="#081B33"){
+
+ return `
+
+ <g fill="${color}" fill-rule="evenodd">
+
+ <path
+ d="M0 100
+ V0 H24
+ L60 45
+ L96 0
+ H120
+ V100 H96
+ V36 L60 79
+ L24 36 V100 Z"/>
+
+ <path
+ d="M250 0
+ H177
+ C152 0 143 13 143 30
+ C143 49 155 59 177 59
+ H215
+ Q226 59 226 69
+ Q226 79 215 79
+ H144 V100 H218
+ C240 100 251 87 251 69
+ C251 50 239 39 217 39
+ H178
+ Q168 39 168 30
+ Q168 21 178 21
+ H250 Z"/>
+
+ <path
+ d="M263 100
+ L310 0 H338
+ L385 100 H358
+ L349 79 H299
+ L290 100 Z
+ M308 58
+ H340 L324 22 Z"/>
+
+ <path
+ d="M403 100
+ V0 H466
+ C494 0 508 14 508 35
+ C508 51 499 62 484 67
+ L513 100 H482
+ L456 70 H428
+ V100 Z
+ M428 21
+ V49 H465
+ Q483 49 483 35
+ Q483 21 465 21 Z"/>
+
+ </g>`;
+
+}
+
+function symbol(x,y,size,mode="normal"){
+
+ return `
+ <g transform="
+ translate(${x} ${y})
+ scale(${size/560})
+ ">
+ ${mark(mode)}
+ </g>`;
+
+}
+
+function lettering(x,y,width,color){
+
+ return `
+ <g transform="
+ translate(${x} ${y})
+ scale(${width/513})
+ ">
+ ${wordmark(color)}
+ </g>`;
+
+}
+
+function identity(x,y,size,mode="normal"){
+
+ const c=mode==="white"?
+ "#FFFFFF":"#081B33";
+
+ return `
+ ${symbol(x,y,size,mode)}
+ ${lettering(
+  x+size*.10,
+  y+size*.91,
+  size*.80,
+  c
+ )}
+ `;
+
+}
+
+function svgDocument(w,h,content){
+
+ return `<svg
+ xmlns="${NS}"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ width="${w}"
+ height="${h}"
+ viewBox="0 0 ${w} ${h}">
+ ${content}
  </svg>`;
+
 }
 
-$("brand").innerHTML=iconSVG("white");
-$("brand").firstElementChild.style.width="80px";
-$("brand").firstElementChild.style.height="76px";
+$("headerLogo").innerHTML=
+svgDocument(560,500,mark("white"));
 
-function loadSVG(svg){
- return new Promise((resolve,reject)=>{
- const img=new Image();
- const url=URL.createObjectURL(
- new Blob([svg],{type:"image/svg+xml;charset=utf-8"})
- );
- img.onload=()=>{
- URL.revokeObjectURL(url);
- resolve(img);
- };
- img.onerror=()=>{
- URL.revokeObjectURL(url);
- reject(new Error("SVG"));
- };
- img.src=url;
- });
+/* ==========================
+   SAFE TEXT
+   ========================== */
+
+function escapeXML(value){
+
+ return String(value)
+ .replace(/&/g,"&amp;")
+ .replace(/</g,"&lt;")
+ .replace(/>/g,"&gt;")
+ .replace(/"/g,"&quot;")
+ .replace(/'/g,"&apos;");
+
 }
 
-const cache={};
+const measureCanvas=document.createElement("canvas");
 
-function getIcon(mode){
- if(!cache[mode]){
- cache[mode]=loadSVG(iconSVG(mode));
+const measure=measureCanvas.getContext("2d");
+
+function measureWidth(value,size,weight=700){
+
+ measure.font=
+ `${weight} ${size}px Arial,sans-serif`;
+
+ return measure.measureText(value).width;
+
+}
+
+function text(
+ value,
+ x,
+ y,
+ size,
+ color,
+ align="middle",
+ weight=700,
+ maxWidth=0
+){
+
+ if(!value)return "";
+
+ const rtl=/[\u0600-\u06ff]/.test(value);
+
+ let fontSize=size;
+
+ if(maxWidth>0){
+
+  const width=measureWidth(
+   value,fontSize,weight
+  );
+
+  if(width>maxWidth){
+
+   fontSize*=maxWidth/width;
+
+  }
+
  }
- return cache[mode];
-}
 
-function text(value,x,y,size,color,align="right",
- family="Alexandria",weight=700){
- ctx.save();
- ctx.fillStyle=color;
- ctx.textAlign=align;
- ctx.textBaseline="middle";
- ctx.direction=family==="Inter"?"ltr":"rtl";
- ctx.font=`${weight} ${size}px ${family},Arial,sans-serif`;
- ctx.fillText(value,x,y);
- ctx.restore();
-}
+ let anchor="middle";
 
-function lines(value,maxWidth,size){
- ctx.font=`800 ${size}px Alexandria,Arial,sans-serif`;
- const words=String(value).trim().split(/\s+/);
- const result=[];
- let current="";
- words.forEach(word=>{
- const next=current?current+" "+word:word;
- if(current&&ctx.measureText(next).width>maxWidth){
- result.push(current);
- current=word;
- }else{
- current=next;
+ if(align==="right"){
+  anchor=rtl?"start":"end";
  }
+
+ if(align==="left"){
+  anchor=rtl?"end":"start";
+ }
+
+ return `
+ <text
+ x="${x}"
+ y="${y}"
+ fill="${color}"
+ font-family="Arial,sans-serif"
+ font-size="${fontSize}"
+ font-weight="${weight}"
+ text-anchor="${anchor}"
+ direction="${rtl?"rtl":"ltr"}"
+ unicode-bidi="plaintext"
+ dominant-baseline="middle">
+ ${escapeXML(value)}
+ </text>`;
+
+}
+
+function wrapLines(value,width,size,weight){
+
+ const paragraphs=String(value)
+ .trim().split(/\n/);
+
+ let result=[];
+
+ paragraphs.forEach(paragraph=>{
+
+  const words=paragraph.trim().split(/\s+/);
+
+  let current="";
+
+  words.forEach(word=>{
+
+   const next=current?
+   current+" "+word:word;
+
+   if(
+    current&&
+    measureWidth(next,size,weight)>width
+   ){
+
+    result.push(current);
+
+    current=word;
+
+   }else{
+
+    current=next;
+
+   }
+
+  });
+
+  if(current)result.push(current);
+
  });
- if(current)result.push(current);
+
  return result;
+
 }
 
-function paragraph(value,x,y,maxWidth,size,
- color,maxLines=3){
- let arr=lines(value,maxWidth,size);
- while(
- (arr.length>maxLines||
- arr.some(s=>ctx.measureText(s).width>maxWidth))
- &&size>16){
- size-=2;
- arr=lines(value,maxWidth,size);
- }
- arr.slice(0,maxLines).forEach((s,i)=>{
- text(s,x,y+i*size*1.55,size,color,
- "right","Alexandria",800);
- });
-}
+function paragraph(
+ value,x,y,width,size,
+ color,maxLines=3,
+ align="right",
+ weight=800
+){
 
-function background(w,h){
- const theme=$("theme").value;
- const colors={
- navy:["#071B35","#0A3850"],
- green:["#033E34","#00875D"],
- blue:["#071B35","#245BC1"]
- }[theme];
+ if(!String(value).trim())return "";
 
- const gradient=ctx.createLinearGradient(0,0,w,h);
- gradient.addColorStop(0,colors[0]);
- gradient.addColorStop(1,colors[1]);
- ctx.fillStyle=gradient;
- ctx.fillRect(0,0,w,h);
+ let font=size;
 
- ctx.save();
+ let lines=wrapLines(
+  value,width,font,weight
+ );
 
- const radius=Math.max(w,h);
+ while(lines.length>maxLines&&font>12){
 
- for(let i=0;i<9;i++){
- ctx.beginPath();
- ctx.strokeStyle="rgba(255,255,255,.055)";
- ctx.lineWidth=Math.max(2,w*.0018);
- ctx.arc(w*.05,h*.12,
- radius*(.12+i*.05),0,Math.PI*2);
- ctx.stroke();
+  font-=2;
+
+  lines=wrapLines(
+   value,width,font,weight
+  );
+
  }
 
- const glow=ctx.createRadialGradient(
- w*.15,h*.8,0,w*.15,h*.8,radius*.6);
- glow.addColorStop(0,"rgba(0,175,119,.30)");
- glow.addColorStop(1,"rgba(0,175,119,0)");
- ctx.fillStyle=glow;
- ctx.fillRect(0,0,w,h);
- ctx.restore();
+ const lineHeight=font*1.40;
+
+ return lines.slice(0,maxLines)
+ .map((line,index)=>text(
+
+  line,
+  x,
+  y+index*lineHeight,
+  font,
+  color,
+  align,
+  weight,
+  width
+
+ )).join("");
+
 }
 
-function drawPhoto(img,w,h){
- const scale=Math.max(w/img.width,h/img.height);
- const iw=img.width*scale;
- const ih=img.height*scale;
+/* ==========================
+   GRAPHIC ELEMENTS
+   ========================== */
 
- ctx.drawImage(img,(w-iw)/2,(h-ih)/2,iw,ih);
+function photoGraphic(w,h){
 
- const g=ctx.createLinearGradient(0,0,0,h);
- g.addColorStop(0,"rgba(7,27,53,.55)");
- g.addColorStop(.35,"rgba(7,27,53,.23)");
- g.addColorStop(1,"rgba(7,27,53,.97)");
+ if(!photo)return "";
 
- ctx.fillStyle=g;
- ctx.fillRect(0,0,w,h);
+ const zoom=+$("zoom").value/100;
+
+ const px=+$("positionX").value/100;
+
+ const py=+$("positionY").value/100;
+
+ const scale=Math.max(
+  w/photo.width,
+  h/photo.height
+ )*zoom;
+
+ const iw=photo.width*scale;
+
+ const ih=photo.height*scale;
+
+ const x=(w-iw)*px;
+
+ const y=(h-ih)*py;
+
+ return `
+ <image
+ x="${x}"
+ y="${y}"
+ width="${iw}"
+ height="${ih}"
+ preserveAspectRatio="none"
+ href="${photo.url}"
+ xlink:href="${photo.url}"/>
+ `;
+
 }
 
-function stripe(w,h){
- const thickness=Math.max(8,h*.012);
- ctx.fillStyle="#00875D";
- ctx.fillRect(0,h-thickness,w*.65,thickness);
- ctx.fillStyle="#F4C64E";
- ctx.fillRect(w*.65,h-thickness,w*.24,thickness);
- ctx.fillStyle="#D93848";
- ctx.fillRect(w*.89,h-thickness,w*.11,thickness);
+function background(w,h,usePhoto=true){
+
+ const t=themes[theme];
+
+ const light=theme==="light";
+
+ const hasPhoto=usePhoto&&photo;
+
+ const shade=light?"#FFFFFF":"#081B33";
+
+ return `
+
+ <defs>
+
+ <linearGradient
+ id="bg"
+ x1="0%" y1="0%"
+ x2="100%" y2="100%">
+
+ <stop offset="0%"
+ stop-color="${t.a}"/>
+
+ <stop offset="100%"
+ stop-color="${t.b}"/>
+
+ </linearGradient>
+
+ <linearGradient
+ id="shade"
+ x1="0%" y1="0%"
+ x2="0%" y2="100%">
+
+ <stop offset="0%"
+ stop-color="${shade}"
+ stop-opacity=".55"/>
+
+ <stop offset="38%"
+ stop-color="${shade}"
+ stop-opacity=".34"/>
+
+ <stop offset="100%"
+ stop-color="${shade}"
+ stop-opacity=".97"/>
+
+ </linearGradient>
+
+ </defs>
+
+ <rect
+ width="${w}"
+ height="${h}"
+ fill="url(#bg)"/>
+
+ ${hasPhoto?photoGraphic(w,h):""}
+
+ ${hasPhoto?`
+ <rect
+ width="${w}"
+ height="${h}"
+ fill="url(#shade)"/>
+ `:""}
+
+ <g opacity="${hasPhoto?.07:.12}">
+
+ <path
+ d="M${-w*.15} ${h}
+ L${w*.4} 0
+ H${w*.62}
+ L${w*.07} ${h}Z"
+ fill="${t.accent}"/>
+
+ <path
+ d="M${w*.75} ${h}
+ L${w*1.25} 0"
+ stroke="${t.accent}"
+ stroke-width="${w*.065}"
+ fill="none"/>
+
+ </g>
+
+ <g
+ fill="none"
+ stroke="${t.text}"
+ stroke-width="2"
+ opacity=".08">
+
+ ${Array.from({length:7},(_,i)=>`
+
+ <circle
+ cx="${w*.03}"
+ cy="${h*.12}"
+ r="${Math.min(w,h)*(.25+i*.08)}"/>
+
+ `).join("")}
+
+ </g>
+ `;
+
 }
 
-function drawIcon(img,x,y,size){
- ctx.drawImage(img,x,y,size,size*540/560);
+function footerStripe(w,h){
+
+ const thickness=Math.max(7,h*.009);
+
+ return `
+
+ <rect
+ x="0"
+ y="${h-thickness}"
+ width="${w*.62}"
+ height="${thickness}"
+ fill="#00A878"/>
+
+ <rect
+ x="${w*.62}"
+ y="${h-thickness}"
+ width="${w*.27}"
+ height="${thickness}"
+ fill="#2864F0"/>
+
+ <rect
+ x="${w*.89}"
+ y="${h-thickness}"
+ width="${w*.11}"
+ height="${thickness}"
+ fill="#E44958"/>
+
+ `;
+
 }
 
-async function render(){
- const id=++version;
- const f=formats[+$("type").value];
- const [,name,w,h,kind]=f;
+function miniBrand(w,h,vertical=false){
 
- $("status").textContent="";
+ const unit=Math.min(w,h);
 
- const editable=["post","vertical","wide"].includes(kind);
- $("editor").style.display=editable?"block":"none";
+ const s=unit*.14;
 
- const logoKinds=[
- "logo","white","dark","watermark","icon","horizontal"
- ];
+ const x=w*.06;
 
- $("theme").disabled=logoKinds.includes(kind);
+ const y=vertical?h*.11:h*.055;
 
- const [normal,white,dark]=await Promise.all([
- getIcon("normal"),getIcon("white"),getIcon("dark")
- ]);
+ const mode=theme==="light"?
+ "normal":"white";
 
- if(id!==version)return;
+ return `
 
- canvas.width=w;
- canvas.height=h;
- ctx.clearRect(0,0,w,h);
- $("size").textContent=`${w} × ${h} px • MSAR-${name}.png`;
+ ${symbol(x,y,s,mode)}
 
- if(["logo","white","dark"].includes(kind)){
- const img=kind==="white"?white:
- kind==="dark"?dark:normal;
+ ${lettering(
+  x+s*1.10,
+  y+s*.29,
+  s*1.65,
+  themes[theme].text
+ )}
 
- drawIcon(img,w*.14,h*.055,w*.72);
+ `;
 
- text("MSAR",w*.5,h*.84,w*.19,
- kind==="white"?"#FFFFFF":"#071B35",
- "center","Inter",900);
- return;
+}
+
+function badge(value,x,y,width,height,color){
+
+ const ink=
+ color==="#FFCA45"||
+ color==="#00C493"?
+ "#081B33":"#FFFFFF";
+
+ return `
+
+ <rect
+ x="${x}"
+ y="${y}"
+ width="${width}"
+ height="${height}"
+ rx="${height*.22}"
+ fill="${color}"/>
+
+ ${text(
+  value,
+  x+width/2,
+  y+height*.55,
+  height*.46,
+  ink,
+  "middle",
+  800,
+  width*.86
+ )}
+
+ `;
+
+}
+
+/* ==========================
+   LOGO EXPORTS
+   ========================== */
+
+function logoDesign(f){
+
+ const w=f.width;
+
+ const h=f.height;
+
+ const kind=f.kind;
+
+ if(kind==="logo"){
+
+  return identity(
+   w*.115,
+   h*.085,
+   w*.77,
+   "normal"
+  );
+
  }
 
- if(kind==="icon"||kind==="watermark"){
- ctx.save();
- ctx.globalAlpha=kind==="watermark"?.45:1;
- drawIcon(kind==="watermark"?white:normal,
- w*.035,h*.045,w*.93);
- ctx.restore();
- return;
+ if(kind==="white"){
+
+  return identity(
+   w*.115,
+   h*.085,
+   w*.77,
+   "white"
+  );
+
+ }
+
+ if(kind==="dark"){
+
+  return identity(
+   w*.115,
+   h*.085,
+   w*.77,
+   "dark"
+  );
+
+ }
+
+ if(kind==="icon"){
+
+  return symbol(
+   w*.03,
+   h*.085,
+   w*.94,
+   "normal"
+  );
+
+ }
+
+ if(kind==="word"){
+
+  return lettering(
+   w*.06,
+   (h-w*.88*100/513)/2,
+   w*.88,
+   COLORS.navy
+  );
+
+ }
+
+ if(kind==="watermark"){
+
+  return `
+
+  <g opacity="${+$("opacity").value/100}">
+
+  ${symbol(
+   w*.03,
+   h*.085,
+   w*.94,
+   $("watermarkColor").value
+  )}
+
+  </g>`;
+
  }
 
  if(kind==="horizontal"){
- drawIcon(normal,w*.035,h*.05,h*.90);
- text("MSAR",w*.65,h*.32,h*.34,
- "#071B35","center","Inter",900);
- text("رابطة الطلاب الموريتانيين في روسيا",
- w*.65,h*.65,h*.086,
- "#071B35","center");
- text("Mauritanian Students Association in Russia",
- w*.65,h*.81,h*.063,
- "#00875D","center","Inter",700);
- return;
+
+  return `
+
+  ${symbol(65,85,720,"normal")}
+
+  ${lettering(
+   865,120,1360,
+   COLORS.navy
+  )}
+
+  ${text(
+   "رابطة الطلاب الموريتانيين في روسيا",
+   1545,515,76,
+   COLORS.navy,
+   "middle",700,1470
+  )}
+
+  ${text(
+   "Mauritanian Students Association in Russia",
+   1545,645,51,
+   "#00845F",
+   "middle",600,1470
+  )}
+
+  `;
+
  }
 
- background(w,h);
+ return "";
 
- if(kind==="profile"){
- drawIcon(normal,w*.135,h*.055,w*.73);
- text("MSAR",w*.5,h*.82,w*.17,
- "#FFFFFF","center","Inter",900);
- return;
- }
-
- if(kind==="youtube"){
- drawIcon(normal,510,510,420);
- text("MSAR",1510,620,170,
- "#FFFFFF","center","Inter",900);
- text("رابطة الطلاب الموريتانيين في روسيا",
- 1510,782,46,"#FFFFFF","center");
- text("Your Trusted Student Network in Russia",
- 1510,855,33,"#F4C64E","center","Inter",700);
- stripe(w,h);
- return;
- }
-
- if(kind==="cover"){
- const s=Math.min(h*.70,w*.29);
- drawIcon(normal,w*.10,(h-s*.96)/2,s);
-
- text("MSAR",w*.675,h*.32,
- Math.min(w*.13,h*.31),
- "#FFFFFF","center","Inter",900);
-
- text("رابطة الطلاب الموريتانيين في روسيا",
- w*.675,h*.58,
- Math.min(w*.028,h*.075),
- "#FFFFFF","center");
-
- text("Mauritanian Students Association in Russia",
- w*.675,h*.71,
- Math.min(w*.020,h*.05),
- "#d8e9ef","center","Inter",600);
-
- text("Your Trusted Student Network in Russia",
- w*.675,h*.83,
- Math.min(w*.018,h*.045),
- "#F4C64E","center","Inter",700);
-
- stripe(w,h);
- return;
- }
-
- if(photo)drawPhoto(photo,w,h);
-
- const wide=kind==="wide";
- const vertical=kind==="vertical";
- const unit=Math.min(w,h);
-
- const top=vertical?h*.105:h*.055;
- const iconSize=unit*(wide?.19:.16);
-
- drawIcon(white,w*.065,top,iconSize);
-
- text("MSAR",
- w*.065+iconSize*1.05,
- top+iconSize*.50,
- iconSize*.47,
- "#FFFFFF","left","Inter",900);
-
- const right=vertical?w*.84:w*.92;
- const y=vertical?h*.49:wide?h*.41:h*.49;
-
- const tagSize=unit*.036;
-
- text($("tag").value,right,y-tagSize*1.85,
- tagSize,"#F4C64E");
-
- ctx.fillStyle=name.includes("Breaking")?
- "#D93848":"#00875D";
- ctx.fillRect(right-unit*.19,y-unit*.025,
- unit*.19,unit*.012);
-
- paragraph($("title").value,
- right,y+unit*.065,
- vertical?w*.72:w*.82,
- unit*(wide?.090:.078),
- "#FFFFFF",2);
-
- paragraph($("subtitle").value,
- right,y+unit*.285,
- vertical?w*.72:w*.82,
- unit*.032,
- "#D9ECED",2);
-
- const footerY=vertical?h*.84:h*.93;
-
- text("Mauritanian Students Association in Russia",
- w*.5,footerY,
- Math.min(w*.026,h*.031),
- "#D7E7EA","center","Inter",600);
-
- stripe(w,h);
 }
 
-function update(){
- render().catch(()=>{
- $("status").textContent=
- "تعذر إنشاء المعاينة. أعد تحميل الصفحة.";
- });
+/* ==========================
+   PROFILE AND COVERS
+   ========================== */
+
+function profileDesign(f){
+
+ const w=f.width;
+
+ const h=f.height;
+
+ return `
+
+ ${background(w,h,false)}
+
+ <circle
+ cx="${w*.5}"
+ cy="${h*.5}"
+ r="${w*.42}"
+ fill="none"
+ stroke="${themes[theme].text}"
+ stroke-width="2"
+ opacity=".10"/>
+
+ ${identity(
+  w*.195,
+  h*.175,
+  w*.61,
+  theme==="light"?"normal":"white"
+ )}
+
+ `;
+
 }
 
-$("type").addEventListener("change",()=>{
- const f=formats[+$("type").value];
- if(f[5])$("tag").value=f[5];
- update();
-});
+function coverDesign(f){
 
-["title","subtitle","tag","theme"].forEach(id=>{
- $(id).addEventListener("input",update);
-});
+ const w=f.width;
 
-$("photo").addEventListener("change",e=>{
- const file=e.target.files[0];
- if(!file)return;
+ const h=f.height;
 
- if(file.size>15*1024*1024){
- $("status").textContent=
- "اختر صورة أصغر من 15 MB.";
- return;
+ const t=themes[theme];
+
+ const size=Math.min(
+  w*.29,
+  h*.72
+ );
+
+ return `
+
+ ${background(w,h)}
+
+ ${symbol(
+  w*.085,
+  (h-size*.87)/2,
+  size,
+  theme==="light"?"normal":"white"
+ )}
+
+ ${lettering(
+  w*.43,
+  h*.19,
+  w*.44,
+  t.text
+ )}
+
+ ${text(
+  "رابطة الطلاب الموريتانيين في روسيا",
+  w*.65,
+  h*.55,
+  Math.min(w*.032,h*.083),
+  t.text,
+  "middle",800,w*.61
+ )}
+
+ ${text(
+  "Mauritanian Students Association in Russia",
+  w*.65,
+  h*.69,
+  Math.min(w*.021,h*.055),
+  t.sub,
+  "middle",600,w*.60
+ )}
+
+ ${text(
+  "Your Trusted Student Network in Russia",
+  w*.65,
+  h*.81,
+  Math.min(w*.018,h*.046),
+  theme==="light"?
+  "#00845F":"#FFCA45",
+  "middle",600,w*.58
+ )}
+
+ ${footerStripe(w,h)}
+
+ `;
+
+}
+
+function youtubeDesign(f){
+
+ const t=themes[theme];
+
+ return `
+
+ ${background(2560,1440)}
+
+ <g opacity=".09">
+
+ ${symbol(
+  -190,130,1450,
+  theme==="light"?"dark":"white"
+ )}
+
+ </g>
+
+ ${symbol(
+  560,535,410,
+  theme==="light"?"normal":"white"
+ )}
+
+ ${lettering(
+  1070,560,870,
+  t.text
+ )}
+
+ ${text(
+  "رابطة الطلاب الموريتانيين في روسيا",
+  1505,794,47,t.text,
+  "middle",800,970
+ )}
+
+ ${text(
+  "Your Trusted Student Network in Russia",
+  1505,865,35,
+  theme==="light"?
+  "#00845F":"#FFCA45",
+  "middle",700,970
+ )}
+
+ ${footerStripe(2560,1440)}
+
+ `;
+
+}
+
+/* ==========================
+   POST TEMPLATES
+   ========================== */
+
+function editorialDesign(f){
+
+ const w=f.width;
+
+ const h=f.height;
+
+ const t=themes[theme];
+
+ const title=$("title").value;
+
+ const subtitle=$("subtitle").value;
+
+ const tag=$("category").value;
+
+ const date=$("dateText").value;
+
+ const accent=f.kind==="breaking"?
+ COLORS.red:t.accent;
+
+ const isOfficial=f.kind==="official";
+
+ const isEvent=f.kind==="event";
+
+ const start=isOfficial?h*.32:h*.43;
+
+ return `
+
+ ${background(w,h)}
+
+ ${miniBrand(w,h)}
+
+ ${isOfficial?`
+
+ <rect
+ x="${w*.06}"
+ y="${h*.22}"
+ width="${w*.88}"
+ height="${h*.62}"
+ rx="28"
+ fill="${t.text}"
+ opacity=".055"/>
+
+ <rect
+ x="${w*.898}"
+ y="${h*.26}"
+ width="${w*.009}"
+ height="${h*.52}"
+ rx="5"
+ fill="${accent}"/>
+
+ `:""}
+
+ ${isEvent?`
+
+ <circle
+ cx="${w*.15}"
+ cy="${h*.42}"
+ r="${w*.24}"
+ stroke="${accent}"
+ stroke-width="8"
+ fill="none"
+ opacity=".35"/>
+
+ `:""}
+
+ ${badge(
+  tag,
+  w*.53,
+  start,
+  w*.34,
+  w*.067,
+  accent
+ )}
+
+ ${paragraph(
+  title,
+  w*.87,
+  start+w*.145,
+  w*.75,
+  w*.078,
+  t.text,
+  2
+ )}
+
+ ${paragraph(
+  subtitle,
+  w*.87,
+  start+w*.365,
+  w*.76,
+  w*.035,
+  t.sub,
+  3,
+  "right",
+  500
+ )}
+
+ ${text(
+  date,w*.87,h*.835,
+  w*.032,t.text,
+  "right",700,w*.75
+ )}
+
+ <line
+ x1="${w*.08}"
+ y1="${h*.89}"
+ x2="${w*.92}"
+ y2="${h*.89}"
+ stroke="${t.text}"
+ opacity=".20"
+ stroke-width="2"/>
+
+ ${text(
+  "Mauritanian Students Association in Russia",
+  w*.5,h*.94,
+  w*.025,t.sub,
+  "middle",600,w*.85
+ )}
+
+ ${footerStripe(w,h)}
+
+ `;
+
+}
+
+function greetingDesign(f){
+
+ const w=f.width;
+
+ const h=f.height;
+
+ const t=themes[theme];
+
+ return `
+
+ ${background(w,h)}
+
+ <circle
+ cx="${w*.5}"
+ cy="${h*.5}"
+ r="${w*.425}"
+ fill="none"
+ stroke="${COLORS.gold}"
+ stroke-width="3"
+ opacity=".45"/>
+
+ ${symbol(
+  w*.39,h*.11,w*.22,
+  theme==="light"?"normal":"white"
+ )}
+
+ ${text(
+  $("category").value,
+  w*.5,h*.39,w*.045,
+  theme==="light"?
+  "#00845F":"#FFCA45",
+  "middle",700,w*.70
+ )}
+
+ ${paragraph(
+  $("title").value,
+  w*.5,h*.49,w*.72,
+  w*.073,t.text,
+  2,"middle"
+ )}
+
+ ${paragraph(
+  $("subtitle").value,
+  w*.5,h*.70,w*.70,
+  w*.032,t.sub,
+  2,"middle",500
+ )}
+
+ ${lettering(
+  w*.38,h*.81,w*.24,t.text
+ )}
+
+ `;
+
+}
+
+function verticalDesign(f){
+
+ const w=f.width;
+
+ const h=f.height;
+
+ const t=themes[theme];
+
+ return `
+
+ ${background(w,h)}
+
+ ${miniBrand(w,h,true)}
+
+ <path
+ d="M0 ${h*.62}
+ L${w} ${h*.48}
+ V${h} H0 Z"
+ fill="${themes[theme].a}"
+ opacity=".28"/>
+
+ ${badge(
+  $("category").value,
+  w*.44,h*.43,
+  w*.39,w*.075,
+  t.accent
+ )}
+
+ ${paragraph(
+  $("title").value,
+  w*.83,h*.535,
+  w*.73,w*.086,
+  t.text,3
+ )}
+
+ ${paragraph(
+  $("subtitle").value,
+  w*.83,h*.725,
+  w*.73,w*.036,
+  t.sub,3,"right",500
+ )}
+
+ ${text(
+  $("dateText").value,
+  w*.83,h*.815,
+  w*.032,t.text,
+  "right",700,w*.72
+ )}
+
+ ${footerStripe(w,h)}
+
+ `;
+
+}
+
+function wideDesign(f){
+
+ const w=f.width;
+
+ const h=f.height;
+
+ const t=themes[theme];
+
+ const podcast=f.kind==="podcast";
+
+ const s=Math.min(w,h);
+
+ return `
+
+ ${background(w,h)}
+
+ ${miniBrand(w,h)}
+
+ <path
+ d="M${w*.42} 0
+ H${w}
+ V${h}
+ H${w*.24} Z"
+ fill="${t.a}"
+ opacity="${photo?.48:.28}"/>
+
+ ${podcast?`
+
+ <g
+ stroke="${t.accent}"
+ stroke-width="7"
+ stroke-linecap="round"
+ opacity=".6">
+
+ ${Array.from({length:24},(_,i)=>{
+
+  const x=w*.055+i*w*.014;
+
+  const amplitude=
+  h*(.04+.09*Math.abs(Math.sin(i*.84)));
+
+  return `
+  <line
+  x1="${x}"
+  x2="${x}"
+  y1="${h*.59-amplitude}"
+  y2="${h*.59+amplitude}"/>`;
+
+ }).join("")}
+
+ </g>
+
+ `:""}
+
+ ${badge(
+  $("category").value,
+  w*.64,h*.185,
+  w*.29,h*.09,
+  t.accent
+ )}
+
+ ${paragraph(
+  $("title").value,
+  w*.93,h*.405,
+  w*.60,s*.105,
+  t.text,2
+ )}
+
+ ${paragraph(
+  $("subtitle").value,
+  w*.93,h*.715,
+  w*.61,s*.045,
+  t.sub,2,"right",600
+ )}
+
+ ${text(
+  $("dateText").value,
+  w*.93,h*.895,
+  s*.035,t.text,
+  "right",600,w*.55
+ )}
+
+ ${footerStripe(w,h)}
+
+ `;
+
+}
+
+function highlightDesign(f){
+
+ const t=themes[theme];
+
+ return `
+
+ ${background(1080,1080,false)}
+
+ <circle
+ cx="540"
+ cy="540"
+ r="385"
+ fill="none"
+ stroke="${t.accent}"
+ stroke-width="7"/>
+
+ ${symbol(
+  310,215,460,
+  theme==="light"?"normal":"white"
+ )}
+
+ ${text(
+  $("category").value,
+  540,765,75,t.text,
+  "middle",800,580
+ )}
+
+ `;
+
+}
+
+/* ==========================
+   MAIN RENDERING
+   ========================== */
+
+function render(){
+
+ if(!selection)return;
+
+ const f=selection;
+
+ const kind=f.kind;
+
+ const logoKinds=[
+  "logo",
+  "white",
+  "dark",
+  "icon",
+  "word",
+  "horizontal",
+  "watermark"
+ ];
+
+ const editable=[
+  "news",
+  "event",
+  "official",
+  "breaking",
+  "greeting",
+  "wide",
+  "podcast",
+  "vertical",
+  "highlight"
+ ];
+
+ const isLogo=logoKinds.includes(kind);
+
+ $("editor").hidden=
+ !editable.includes(kind);
+
+ $("themeSection").hidden=isLogo;
+
+ $("watermarkSection").hidden=
+ kind!=="watermark";
+
+ $("photoSection").hidden=
+ isLogo||
+ kind==="profile"||
+ kind==="highlight";
+
+ $("zoomValue").textContent=
+ $("zoom").value+"%";
+
+ $("xValue").textContent=
+ $("positionX").value+"%";
+
+ $("yValue").textContent=
+ $("positionY").value+"%";
+
+ $("opacityValue").textContent=
+ $("opacity").value+"%";
+
+ let content="";
+
+ if(isLogo){
+
+  content=logoDesign(f);
+
+ }else{
+
+  switch(kind){
+
+   case "profile":
+    content=profileDesign(f);
+    break;
+
+   case "cover":
+    content=coverDesign(f);
+    break;
+
+   case "youtube":
+    content=youtubeDesign(f);
+    break;
+
+   case "wide":
+   case "podcast":
+    content=wideDesign(f);
+    break;
+
+   case "vertical":
+    content=verticalDesign(f);
+    break;
+
+   case "greeting":
+    content=greetingDesign(f);
+    break;
+
+   case "highlight":
+    content=highlightDesign(f);
+    break;
+
+   default:
+    content=editorialDesign(f);
+
+  }
+
  }
 
- const img=new Image();
- const url=URL.createObjectURL(file);
+ currentSVG=svgDocument(
+  f.width,
+  f.height,
+  content
+ );
 
- img.onload=()=>{
- URL.revokeObjectURL(url);
- photo=img;
- update();
- };
+ $("preview").innerHTML=currentSVG;
 
- img.onerror=()=>{
- URL.revokeObjectURL(url);
- $("status").textContent=
- "تعذر فتح الصورة. جرّب PNG أو JPEG.";
- };
+ $("fileInfo").textContent=
+ `MSAR-${f.name} • ${f.width} × ${f.height} px`;
 
- img.src=url;
-});
+}
 
-$("remove").onclick=()=>{
- photo=null;
- $("photo").value="";
- update();
-};
+/* ==========================
+   MOBILE FILE EXPORT
+   ========================== */
 
 function saveBlob(blob,name){
+
  const url=URL.createObjectURL(blob);
+
  const a=document.createElement("a");
+
  a.href=url;
+
  a.download=name;
+
  document.body.appendChild(a);
+
  a.click();
+
  a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+ setTimeout(()=>{
+
+  URL.revokeObjectURL(url);
+
+ },60000);
+
 }
 
-function pngBlob(){
- return new Promise((resolve,reject)=>{
- canvas.toBlob(blob=>{
- if(blob)resolve(blob);
- else reject(new Error("PNG"));
- },"image/png");
- });
-}
+async function makePNG(svg,w,h){
 
-function filename(){
- return "MSAR-"+formats[+$("type").value][1]+".png";
-}
+ const svgBlob=new Blob(
+  [svg],
+  {type:"image/svg+xml;charset=utf-8"}
+ );
 
-$("download").onclick=async()=>{
+ const url=URL.createObjectURL(svgBlob);
+
  try{
- const blob=await pngBlob();
- saveBlob(blob,filename());
- $("status").textContent=
- "تم طلب التنزيل. تحقق من مجلد التنزيلات.";
- }catch{
- $("status").textContent=
- "تعذر إنشاء الملف. أعد المحاولة.";
- }
-};
 
-$("share").onclick=async()=>{
+  const img=new Image();
+
+  await new Promise((resolve,reject)=>{
+
+   img.onload=resolve;
+
+   img.onerror=()=>reject(
+    new Error("تعذر قراءة التصميم")
+   );
+
+   img.src=url;
+
+  });
+
+  const canvas=document.createElement("canvas");
+
+  canvas.width=w;
+
+  canvas.height=h;
+
+  const ctx=canvas.getContext("2d");
+
+  if(!ctx){
+
+   throw new Error("Canvas unavailable");
+
+  }
+
+  ctx.imageSmoothingEnabled=true;
+
+  ctx.imageSmoothingQuality="high";
+
+  ctx.drawImage(img,0,0,w,h);
+
+  return await new Promise((resolve,reject)=>{
+
+   canvas.toBlob(blob=>{
+
+    canvas.width=1;
+
+    canvas.height=1;
+
+    if(blob){
+
+     resolve(blob);
+
+    }else{
+
+     reject(new Error("PNG export failed"));
+
+    }
+
+   },"image/png");
+
+  });
+
+ }finally{
+
+  URL.revokeObjectURL(url);
+
+ }
+
+}
+
+function setBusy(value){
+
+ busy=value;
+
+ $("png").disabled=value;
+
+ $("svg").disabled=value;
+
+ $("share").disabled=value;
+
+}
+
+async function exportPNG(share=false){
+
+ if(busy||!selection)return;
+
+ const f=selection;
+
+ const svg=currentSVG;
+
+ setBusy(true);
+
+ $("status").textContent=
+ "جارٍ تجهيز التصميم...";
+
  try{
- const blob=await pngBlob();
- const file=new File([blob],filename(),
- {type:"image/png"});
 
- if(navigator.canShare&&
- navigator.canShare({files:[file]})){
- await navigator.share({files:[file]});
- }else{
- saveBlob(blob,filename());
- $("status").textContent=
- "المشاركة غير مدعومة؛ استخدم الملف المنزّل.";
+  const blob=await makePNG(
+   svg,f.width,f.height
+  );
+
+  const name=`MSAR-${f.name}.png`;
+
+  if(share&&window.File&&navigator.share){
+
+   const file=new File(
+    [blob],
+    name,
+    {type:"image/png"}
+   );
+
+   if(
+    navigator.canShare&&
+    navigator.canShare({files:[file]})
+   ){
+
+    try{
+
+     await navigator.share({
+
+      files:[file],
+      title:"MSAR"
+
+     });
+
+     $("status").textContent=
+     "أُغلقت نافذة المشاركة.";
+
+     return;
+
+    }catch(error){
+
+     if(error.name==="AbortError"){
+
+      $("status").textContent=
+      "تم إلغاء المشاركة.";
+
+      return;
+
+     }
+
+    }
+
+   }
+
+  }
+
+  saveBlob(blob,name);
+
+  $("status").textContent=
+  "تم طلب تنزيل الملف. تحقق من التنزيلات.";
+
+ }catch(error){
+
+  $("status").textContent=
+  "تعذر إنشاء الصورة. جرّب تنزيل SVG أو فتح الصفحة في Safari أو Chrome.";
+
+ }finally{
+
+  setBusy(false);
+
  }
- }catch(e){
- if(e.name!=="AbortError"){
- $("status").textContent=
- "استخدم زر تنزيل PNG بدل المشاركة.";
- }
- }
-};
+
+}
+
+$("png").onclick=()=>exportPNG(false);
+
+$("share").onclick=()=>exportPNG(true);
 
 $("svg").onclick=()=>{
- const kind=formats[+$("type").value][4];
- const mode=kind==="white"?"white":
- kind==="dark"?"dark":"normal";
- const icon=kind==="icon"||kind==="watermark";
- const svg=icon?iconSVG(
- kind==="watermark"?"white":mode
- ):fullSVG(mode);
 
- saveBlob(new Blob([svg],
- {type:"image/svg+xml;charset=utf-8"}),
- icon?"MSAR-Icon-"+mode+".svg":
- "MSAR-Logo-"+mode+".svg");
+ if(!selection)return;
+
+ const blob=new Blob(
+  [currentSVG],
+  {type:"image/svg+xml;charset=utf-8"}
+ );
+
+ saveBlob(
+  blob,
+  `MSAR-${selection.name}.svg`
+ );
+
+ $("status").textContent=
+ "تم طلب تنزيل ملف SVG.";
+
 };
 
-update();
+$("background").onclick=()=>{
 
-if(document.fonts){
- document.fonts.ready.then(update);
+ $("preview").classList.toggle("dark");
+
+};
+
+/* ==========================
+   IMAGE UPLOAD
+   ========================== */
+
+$("photo").addEventListener("change",async e=>{
+
+ const file=e.target.files[0];
+
+ if(!file)return;
+
+ if(![
+  "image/png",
+  "image/jpeg",
+  "image/webp"
+ ].includes(file.type)){
+
+  $("status").textContent=
+  "اختر صورة PNG أو JPEG أو WebP.";
+
+  return;
+
+ }
+
+ if(file.size>20*1024*1024){
+
+  $("status").textContent=
+  "اختر صورة يقل حجمها عن 20 ميغابايت.";
+
+  return;
+
+ }
+
+ const url=URL.createObjectURL(file);
+
+ try{
+
+  const img=new Image();
+
+  await new Promise((resolve,reject)=>{
+
+   img.onload=resolve;
+
+   img.onerror=reject;
+
+   img.src=url;
+
+  });
+
+  const scale=Math.min(
+   1,
+   2400/Math.max(
+    img.naturalWidth,
+    img.naturalHeight
+   )
+  );
+
+  const canvas=document.createElement("canvas");
+
+  canvas.width=Math.max(
+   1,
+   Math.round(img.naturalWidth*scale)
+  );
+
+  canvas.height=Math.max(
+   1,
+   Math.round(img.naturalHeight*scale)
+  );
+
+  const ctx=canvas.getContext("2d");
+
+  ctx.drawImage(
+   img,0,0,canvas.width,canvas.height
+  );
+
+  const data=canvas.toDataURL(
+   file.type==="image/png"?
+   "image/png":"image/jpeg",
+   .92
+  );
+
+  if(data==="data:,"){
+
+   throw new Error("Image conversion failed");
+
+  }
+
+  photo={
+
+   url:data,
+   width:canvas.width,
+   height:canvas.height
+
+  };
+
+  canvas.width=1;
+
+  canvas.height=1;
+
+  $("photoOptions").hidden=false;
+
+  $("zoom").value=100;
+
+  $("positionX").value=50;
+
+  $("positionY").value=50;
+
+  $("status").textContent=
+  "أُضيفت الصورة إلى التصميم.";
+
+  render();
+
+ }catch{
+
+  $("status").textContent=
+  "تعذر فتح الصورة. جرّب صورة أصغر بصيغة JPEG.";
+
+ }finally{
+
+  URL.revokeObjectURL(url);
+
+ }
+
+});
+
+function removePhoto(){
+
+ photo=null;
+
+ $("photo").value="";
+
+ $("photoOptions").hidden=true;
+
+ render();
+
 }
+
+$("removePhoto").onclick=removePhoto;
+
+/* ==========================
+   NAVIGATION
+   ========================== */
+
+function selectDesign(index){
+
+ selection=formats[index];
+
+ if(!selection)return;
+
+ $("category").value=
+ selection.tag||"MSAR";
+
+ $("preview").classList.toggle(
+  "dark",
+  selection.kind==="white"||
+  selection.kind==="watermark"
+ );
+
+ $("status").textContent="";
+
+ render();
+
+}
+
+function openGroup(group){
+
+ currentGroup=group;
+
+ document.querySelectorAll(".tab")
+ .forEach(button=>{
+
+  button.classList.toggle(
+   "active",
+   button.dataset.group===group
+  );
+
+ });
+
+ const select=$("format");
+
+ select.innerHTML="";
+
+ formats.forEach((f,index)=>{
+
+  if(f.group!==group)return;
+
+  const option=document.createElement("option");
+
+  option.value=index;
+
+  option.textContent=f.label;
+
+  select.appendChild(option);
+
+ });
+
+ if(select.options.length){
+
+  selectDesign(+select.value);
+
+ }
+
+}
+
+Object.entries(groups)
+.forEach(([key,label])=>{
+
+ const button=document.createElement("button");
+
+ button.className="tab";
+
+ button.dataset.group=key;
+
+ button.textContent=label;
+
+ button.onclick=()=>openGroup(key);
+
+ $("tabs").appendChild(button);
+
+});
+
+$("format").onchange=()=>{
+
+ selectDesign(+$("format").value);
+
+};
+
+document.querySelectorAll(".color")
+.forEach(button=>{
+
+ button.onclick=()=>{
+
+  theme=button.dataset.theme;
+
+  document.querySelectorAll(".color")
+  .forEach(b=>{
+
+   b.classList.toggle(
+    "active",
+    b===button
+   );
+
+  });
+
+  render();
+
+ };
+
+});
+
+[
+ "title",
+ "subtitle",
+ "category",
+ "dateText",
+ "zoom",
+ "positionX",
+ "positionY",
+ "opacity",
+ "watermarkColor"
+].forEach(id=>{
+
+ $(id).addEventListener("input",render);
+
+});
+
+$("reset").onclick=()=>{
+
+ theme="navy";
+
+ $("title").value="عنوان المنشور";
+
+ $("subtitle").value=
+ "أضف تفاصيل المنشور هنا";
+
+ $("category").value=
+ selection.tag||"MSAR";
+
+ $("dateText").value="";
+
+ $("opacity").value=35;
+
+ $("watermarkColor").value="white";
+
+ $("zoom").value=100;
+
+ $("positionX").value=50;
+
+ $("positionY").value=50;
+
+ document.querySelectorAll(".color")
+ .forEach(b=>{
+
+  b.classList.toggle(
+   "active",
+   b.dataset.theme==="navy"
+  );
+
+ });
+
+ removePhoto();
+
+ $("status").textContent=
+ "تمت إعادة ضبط التصميم.";
+
+};
+
+/* ==========================
+   START APPLICATION
+   ========================== */
+
+openGroup("Logo");
+
 </script>
+
 </body>
+
 </html>
